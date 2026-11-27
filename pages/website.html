@@ -194,7 +194,6 @@ label{font-size:12.5px}input,select,textarea{padding:10px 12px!important}
 .gallery{grid-auto-rows:96px!important}
 #contact .tabs{margin:4px 0 0}#contact textarea{height:64px}.contact{margin-top:14px!important}.map{height:215px!important}#contact .ok{padding:10px}
 
-#eq{display:none!important}
 #stars .stcount{display:none}#stars,#events,#contact{padding:38px 0!important}.ev .pic{aspect-ratio:2/1!important}.star .img{height:88px!important}#adm{row-gap:6px}#stars .lead{font-size:15px}
 .info .box b{display:inline!important;margin-right:8px}.info .box{line-height:1.5}
 #contact.adm .info{display:none}#contact.adm .contact{grid-template-columns:1fr}
@@ -381,7 +380,7 @@ label{font-size:12.5px}input,select,textarea{padding:10px 12px!important}
     <p class="lead" style="color:#cdbba0">Our learners now perform on international stages, win national honours and work in Bollywood, TV/OTT, Chhollywood and the music industry.</p>
     <div class="stcount" id="stcount"></div>
     <div class="tabs" id="sttabs" style="margin-top:18px"></div>
-    <div class="stars rail" id="stargrid"></div>
+    <div class="stars" id="stargrid"></div><div id="starmore" style="text-align:center;margin-top:16px"></div>
   </div>
 </section>
 
@@ -607,8 +606,10 @@ document.getElementById('adm').addEventListener('submit',e=>{e.preventDefault();
 const STARS=PUB.achievers&&PUB.achievers.length?PUB.achievers:[{name:'Ritika Sahu (sample)',seg:'International',title:'Kathak performance — Indian cultural festival',org:'ICCR cultural delegation',place:'Mauritius',year:'2025',course:'Classical Dance'},{name:'Kunal Thakur (sample)',seg:'National',title:'Gold — classical vocal, youth festival',org:'National Youth Festival',place:'New Delhi',year:'2026',course:'Singing'},{name:'Vivek Soni (sample)',seg:'Bollywood / Film',title:'Playback singer — Hindi feature film',org:'Film music label',place:'Mumbai',year:'2026',course:'Singing'},{name:'Neha Tiwari (sample)',seg:'Music industry',title:'Session guitarist & recording artist',org:'Independent label',place:'Bengaluru',year:'2025',course:'Guitar'}];
 const SG=[['All',()=>true],['🌍 International',a=>a.seg==='International'],['🇮🇳 National',a=>['National','State'].includes(a.seg)],['🎬 Bollywood & screen',a=>['Bollywood / Film','Chhollywood (CG films)','TV / OTT'].includes(a.seg)],['🎧 Industry & teaching',a=>['Music industry','Teaching & academia','Other'].includes(a.seg)]];
 document.getElementById('stcount').innerHTML=SG.slice(1).map(([l,f])=>`<div><b>${STARS.filter(f).length}</b><span>${l}</span></div>`).join('');
-function stars(i){document.getElementById('sttabs').innerHTML=SG.map(([l,f],k)=>`<button class="${k===i?'on':''}" onclick="stars(${k})">${l} (${STARS.filter(f).length})</button>`).join('');
-  document.getElementById('stargrid').innerHTML=STARS.filter(SG[i][1]).map(a=>`<div class="star"><div class="img" style="background-image:url('${a.photo||artURI(a.course)}')"></div><div class="t"><span class="sg">${esc(a.seg)}</span><h3 style="margin-top:6px">${esc(a.name)}</h3><p>${esc(a.title)}</p><small>${esc(a.org)} · ${esc(a.place)} · ${esc(a.year)}</small></div></div>`).join('')}
+let starAll=false,starTab=0;function stars(i){if(i!==starTab)starAll=false;document.getElementById('sttabs').innerHTML=SG.map(([l,f],k)=>`<button class="${k===i?'on':''}" onclick="stars(${k})">${l} (${STARS.filter(f).length})</button>`).join('');
+  starTab=i;const per=innerWidth<=960?4:8,list=STARS.filter(SG[i][1]),show=starAll?list:list.slice(0,per);
+  document.getElementById('starmore').innerHTML=list.length>per?`<button class="btn" style="background:var(--gold);color:var(--ink);border:0" onclick="starAll=!starAll;stars(starTab)">${starAll?'Show less ↑':'View all '+list.length+' stars →'}</button>`:'';
+  document.getElementById('stargrid').innerHTML=show.map(a=>`<div class="star"><div class="img" style="background-image:url('${a.photo||artURI(a.course)}')"></div><div class="t"><span class="sg">${esc(a.seg)}</span><h3 style="margin-top:6px">${esc(a.name)}</h3><p>${esc(a.title)}</p><small>${esc(a.org)} · ${esc(a.place)} · ${esc(a.year)}</small></div></div>`).join('')}
 stars(0);
 
 /* ---------- pie charts (illustrative numbers) ---------- */
