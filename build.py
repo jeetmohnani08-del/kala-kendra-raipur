@@ -6,7 +6,7 @@ import re, pathlib
 R = pathlib.Path(__file__).parent
 DEMO = True  # set False when going live with real data (removes the "Demo preview" ribbon)
 rib = '''<div style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9999;background:#2a1a12;color:#f3e2c4;font:600 11px 'DM Sans',sans-serif;padding:3px 12px;border-radius:0 0 10px 10px;opacity:.85;pointer-events:none">Demo preview · sample data</div>'''
-order = ['00-art.js','news.js','02-core.js','03-seed.js','04-academy.js','05-finance.js','06-team.js','07-outreach.js','08-content.js','09-i18n-boot.js']
+order = ['00-art.js','news.js','02-core.js','03-seed.js','04-academy.js','05-finance.js','06-team.js','07-outreach.js','08-content.js','10-ops.js','09-i18n-boot.js']
 os_html = (R/'src/01-shell.html').read_text() + ''.join((R/'src'/f).read_text() for f in order) + '\n</script>\n</body>\n</html>\n'
 out = {'os.html': os_html, 'index.html': (R/'pages/website.html').read_text(), 'app.html': (R/'pages/app.html').read_text(), 'demo.html': (R/'pages/demo.html').read_text()}
 for name, s in out.items():

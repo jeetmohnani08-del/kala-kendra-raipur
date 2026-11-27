@@ -9,6 +9,7 @@ const HI={'Dashboard':'डैशबोर्ड','Today at Kala Kendra':'आज 
  'Punch IN':'पंच इन','Punch OUT':'पंच आउट','All present':'सभी उपस्थित','Not punched in yet':'अभी पंच नहीं किया','Day complete ✓':'दिन पूर्ण ✓',
  '🖨 Blank form':'🖨 खाली फॉर्म','🖨 Admission form':'🖨 प्रवेश फॉर्म','🪪 ID card':'🪪 पहचान पत्र','📒 Ledger':'📒 खाता','📲 Send all invitations':'📲 सभी निमंत्रण भेजें','🖨 Invitation cards':'🖨 निमंत्रण कार्ड','🖨 Protocol & seating list':'🖨 प्रोटोकॉल एवं बैठक सूची','✨ AI: fetch events for this month':'✨ AI: इस माह के कार्यक्रम खोजें',"✨ AI: plan this month's fests":'✨ AI: इस माह के उत्सव योजना','+ Plan event':'+ कार्यक्रम बनाएँ','⚙️ Generate dues for this month':'⚙️ इस माह का शुल्क बनाएँ','Assess a whole batch':'पूरे बैच का मूल्यांकन','Register whole batch':'पूरा बैच पंजीकृत करें',
  'Kala Kendra':'कला केंद्र','Alumni & Achievers':'पूर्व छात्र एवं उपलब्धियाँ','International':'अंतर्राष्ट्रीय','National':'राष्ट्रीय','Achievers by segment':'सेगमेंट अनुसार उपलब्धियाँ','By art form':'कला अनुसार','Students by category':'श्रेणी अनुसार विद्यार्थी','Students by age group':'आयु वर्ग अनुसार विद्यार्थी','Chhattisgarhi Folk':'छत्तीसगढ़ी लोक कला','Total billed':'कुल देय','Total received':'कुल प्राप्त','Outstanding':'कुल बकाया','Head':'मद','Search learner…':'विद्यार्थी खोजें…','Particulars':'विवरण','Teachers':'शिक्षक','Fees':'शुल्क','Calendar':'कैलेंडर','Month':'माह','OPERATING SYSTEM':'ऑपरेटिंग सिस्टम','Nothing here yet':'अभी कुछ नहीं','No learners in this batch':'इस बैच में कोई विद्यार्थी नहीं'};
+Object.assign(HI,{"Communication": "संचार", "Student Check-in (GPS)": "विद्यार्थी चेक-इन (GPS)", "Leaves": "छुट्टियाँ", "Salary & Payroll": "वेतन एवं पेरोल", "Equipment Requests": "उपकरण अनुरोध", "Notice Board": "सूचना पटल", "Groups": "समूह", "Vendors & Purchase": "विक्रेता एवं खरीद", "Tech Support": "तकनीकी सहायता", "Requests": "अनुरोध", "Leave balance": "छुट्टी शेष", "Who is on leave": "कौन छुट्टी पर है", "Approve": "स्वीकृत करें", "Reject": "अस्वीकार करें", "Notifications": "सूचनाएँ", "Purchase requests": "खरीद अनुरोध", "Checked in": "चेक-इन", "Checked out": "चेक-आउट", "On campus now": "अभी परिसर में", "Not checked in": "चेक-इन नहीं", "Send": "भेजें", "Approved": "स्वीकृत", "Rejected": "अस्वीकृत"});
 let LANG='en';try{LANG=localStorage.getItem('kk_lang')||'en'}catch(e){}
 const REV={};Object.entries(HI).forEach(([k,v])=>REV[v]=k);
 function tr(root){const map=LANG==='hi'?HI:REV;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue.trim();if(t&&map[t])n.nodeValue=n.nodeValue.replace(t,map[t])}
@@ -18,9 +19,10 @@ function observe(){mo.observe(document.body,{childList:true,subtree:true})}
 function setLang(l){LANG=l;$$('#langbtn .lb').forEach(x=>{const on=x.dataset.l===l;x.style.background=on?'var(--saffron)':'#fff';x.style.color=on?'#fff':'var(--ink)'});try{localStorage.setItem('kk_lang',l)}catch(e){}document.documentElement.lang=l;mo.disconnect();tr(document.body);observe();go(cur)}
 
 /* =================== BOOT =================== */
-const GROUPS=['Overview','Academy','Finance','Team','Studio & Stock','Outreach','System'];
+const GROUPS=['Overview','Academy','Finance','Team','Studio & Stock','Outreach','Communication','System'];
 PAGES.sort((a,b)=>GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group));
-const _perm=perm;perm=p=>me&&(me.role==='Admin'||me.role==='Tech Manager')?'edit':_perm(p);
+const _perm=perm;perm=p=>TECH_ONLY.includes(p)&&!isTech()?'none':me&&(me.role==='Admin'||me.role==='Tech Manager')?'edit':_perm(p);
+const _go=go;go=p=>{_go(p);opsBell()};
 function boot(){const sb=$('#side');$('#gd').style.backgroundImage=GODNA_STRIP('#f2c14e');if(!$('#langbtn')){const b=document.createElement('div');b.id='langbtn';b.style.cssText='display:flex;gap:6px;padding:10px 8px 0';b.innerHTML=`<button class="btn sm g lb" data-l="en" onclick="setLang('en')">English</button><button class="btn sm g lb" data-l="hi" onclick="setLang('hi')">हिंदी</button>`;sb.appendChild(b)}
   go(me.role==='Teacher'?'attendance':'dashboard');setLang(LANG);autoReminders();
   setInterval(()=>{const c=$('#clock');if(c)c.textContent=nowTime()},15000)}
