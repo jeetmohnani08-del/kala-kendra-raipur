@@ -219,12 +219,12 @@ function opsBell(){const pa=$('#pa');if(!pa||!db)return;const K=myKeys(),N=db.no
 /* ---------- module search in the sidebar ---------- */
 let navQ='';
 function navSearch(){const nav=$('#nav');if(!nav)return;let box=$('#navq');
-  if(!box){box=document.createElement('div');box.id='navqw';box.style.cssText='padding:6px 10px 10px;position:sticky;top:0;z-index:2;background:inherit';box.innerHTML='<input id="navq" placeholder="🔍 Search modules… (Ctrl+K)" autocomplete="off" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:inherit;font:inherit;font-size:13px">';nav.parentNode.insertBefore(box,nav);box=$('#navq');
+  if(!box){box=document.createElement('div');box.id='navqw';box.style.cssText='padding:6px 10px 10px;position:sticky;top:0;z-index:2;background:inherit';box.innerHTML='<input id="navq" placeholder="🔍 Search modules…" autocomplete="off" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:inherit;font:inherit;font-size:13px">';nav.parentNode.insertBefore(box,nav);box=$('#navq');
     box.oninput=()=>{navQ=box.value;navFilter()};box.onkeydown=e=>{if(e.key==='Enter'){const b=[...$$('#nav button')].find(x=>x.style.display!=='none');if(b){b.click();box.value='';navQ='';navFilter()}}if(e.key==='Escape'){box.value='';navQ='';navFilter();box.blur()}}}
   box.value=navQ;navFilter();$$('#nav button').forEach(b=>b.title=b.textContent.trim())}
 function navFilter(){const q=navQ.trim().toLowerCase();const P=PAGES.filter(x=>perm(x.key)!=='none');let lastGrp=null;
   [...$('#nav').children].forEach(el=>{if(el.classList.contains('grp')){lastGrp=el;el.style.display=q?'none':'';return}const pg=P.find(x=>(el.getAttribute('onclick')||'').includes(`go('${x.key}')`));const hay=pg?(pg.title+' '+pg.group+' '+(pg.sub||'')+' '+(typeof HI!=='undefined'&&HI[pg.title]||'')).toLowerCase():el.textContent.toLowerCase();const show=!q||hay.includes(q);el.style.display=show?'':'none'})}
-addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&$('#navq')){e.preventDefault();$('#navq').focus()}});
+
 
 /* ---------- drag to resize the sidebar ---------- */
 (function(){const KEY='kk_side_w';const setW=w=>{w=Math.max(72,Math.min(420,w));document.documentElement.style.setProperty('--sw',w+'px');const a=$('#side');if(a)a.classList.toggle('mini',w<150);return w};

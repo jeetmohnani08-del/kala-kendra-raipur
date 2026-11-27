@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="hi" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Kala Kendra Raipur — Live</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=DM+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(ellipse at top,#4a1616,#1a0d0a 70%);color:#f3e2c4;font-family:'DM Sans',sans-serif;height:100vh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:2.2vh 3vw;border-bottom:2px solid rgba(232,163,61,.3)}
+.br{display:flex;gap:1.2vw;align-items:center}.lg{width:6vh;height:6vh;border-radius:1.4vh;background:#c4512b;display:grid;place-items:center;font:4vh 'Yatra One';color:#fff}
+.br h1{font:3.4vh 'Yatra One';color:#fff}.br small{letter-spacing:.3em;font-size:1.4vh;color:#e8a33d}
+#clock{font:800 4.6vh 'DM Sans';color:#e8a33d;text-align:right}#clock small{display:block;font-size:1.6vh;font-weight:600;color:#cdbba0}
+main{display:grid;grid-template-columns:1.7fr 1fr;gap:2.4vw;padding:3vh 3vw;min-height:0}
+.now{position:relative;border-radius:3vh;padding:5vh 4vw;background:linear-gradient(135deg,rgba(196,81,43,.35),rgba(122,31,31,.35));border:2px solid rgba(232,163,61,.5);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.now::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(232,163,61,.18),transparent 30%);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.now>*{position:relative}.lab{letter-spacing:.35em;font-size:1.9vh;color:#e8a33d;font-weight:800;display:flex;align-items:center;gap:1vw}
+.dot{width:1.6vh;height:1.6vh;border-radius:50%;background:#ff4d3d;animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.25}}
+#ntitle{font:9vh 'Yatra One';color:#fff;line-height:1.05;margin:2.5vh 0 1.5vh;animation:rise .7s cubic-bezier(.2,.7,.2,1)}
+#nwho{font-size:3.2vh;color:#f3d9b0}#nform{margin-top:2vh;display:inline-block;padding:.8vh 1.6vw;border-radius:99px;background:rgba(232,163,61,.2);color:#e8a33d;font-weight:700;font-size:2vh}
+@keyframes rise{from{opacity:0;transform:translateY(4vh)}to{opacity:1;transform:none}}
+aside{display:flex;flex-direction:column;gap:2.4vh;min-height:0}
+.box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:2.4vh;padding:2.4vh 1.6vw;min-height:0;overflow:hidden}
+.box h3{font-size:1.8vh;letter-spacing:.25em;color:#e8a33d;margin-bottom:1.4vh}
+.nx{display:flex;gap:1vw;align-items:center;padding:1.1vh 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:2.3vh}.nx b{color:#fff}.nx i{font-style:normal;width:4vh;height:4vh;border-radius:50%;background:rgba(232,163,61,.2);display:grid;place-items:center;color:#e8a33d;font-weight:800;flex:none}
+.vip{padding:.9vh 0;font-size:2.1vh;border-bottom:1px solid rgba(255,255,255,.08)}.vip small{display:block;color:#cdbba0;font-size:1.6vh}
+#yt{aspect-ratio:16/9;width:100%;border:0;border-radius:1.6vh}
+footer{background:#e8a33d;color:#2a1a12;font-weight:800;font-size:2.6vh;padding:1.6vh 0;overflow:hidden;white-space:nowrap}
+#tick{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}@keyframes tick{to{transform:translateX(-100%)}}
+.empty{display:grid;place-items:center;height:100%;font-size:3vh;color:#cdbba0;text-align:center;grid-column:1/-1}
+</style>
+</head>
+<body>
+<header><div class="br"><div class="lg">क</div><div><h1 id="etitle">कला केंद्र रायपुर</h1><small>KALA KENDRA RAIPUR · LIVE</small></div></div><div id="clock"></div></header>
+<main id="m"></main>
+<footer><span id="tick"></span></footer>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let last='';
+function ytId(u){const m=String(u||'').match(/(?:v=|youtu\.be\/|live\/|embed\/)([\w-]{11})/);return m?m[1]:''}
+function draw(){let db;try{db=JSON.parse(localStorage.getItem('kalakendra_os_v2'))}catch(e){}
+  const L=db&&db.live,ev=L&&db.events.find(e=>e.id===L.event),sh=L&&L.shows&&L.shows[L.event];
+  const sig=JSON.stringify([L,ev&&ev.title]);if(sig===last)return;last=sig;
+  if(!sh||!sh.items||!sh.items.length){$('#m').innerHTML='<div class="empty">Open Kala Kendra OS → Outreach → Live Event Screen<br>and add the running order.</div>';return}
+  $('#etitle').textContent=ev?ev.title:'कला केंद्र रायपुर';const cur=sh.items[sh.cur]||sh.items[0];const next=sh.items.slice(sh.cur+1,sh.cur+5);
+  const vips=(db.guests||[]).filter(g=>!ev||g.event===ev.id).sort((a,b)=>(a.rank||9)-(b.rank||9)).slice(0,5);const yt=ytId(sh.yt);
+  $('#m').innerHTML=`<section class="now"><div class="lab"><span class="dot"></span>NOW PERFORMING · ${sh.cur+1} / ${sh.items.length}</div><div id="ntitle">${esc(cur.title)}</div><div id="nwho">${esc(cur.who||'')}</div>${cur.form&&cur.form!=='—'?`<div><span id="nform">${esc(cur.form)}</span></div>`:''}</section>
+  <aside>${yt?`<div class="box" style="padding:1.2vh"><iframe id="yt" src="https://www.youtube.com/embed/${yt}?autoplay=1&mute=1" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>`:''}<div class="box"><h3>NEXT UP</h3>${next.map((x,i)=>`<div class="nx"><i>${sh.cur+i+2}</i><span><b>${esc(x.title)}</b><br><small>${esc(x.who||'')}</small></span></div>`).join('')||'<div class="nx">🙏 Thank you for joining us</div>'}</div>
+  ${vips.length&&!yt?`<div class="box"><h3>OUR GUESTS</h3>${vips.map(g=>`<div class="vip">${esc(g.name&&g.name!=='(Name)'?g.name:g.designation)}${g.name&&g.name!=='(Name)'?`<small>${esc(g.designation)}</small>`:''}</div>`).join('')}</div>`:''}</aside>`;
+  $('#tick').textContent=(sh.ticker||'हमर कला, हमर पहिचान · Kala Kendra Raipur')+'   ✦   '+(sh.ticker||'जय जोहार')}
+function clock(){const d=new Date();$('#clock').innerHTML=d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+`<small>${d.toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long'})}</small>`}
+addEventListener('storage',e=>{if(e.key==='kalakendra_os_v2')draw()});setInterval(draw,2000);setInterval(clock,1000);draw();clock();
+document.addEventListener('dblclick',()=>document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen());
+</script>
+</body>
+</html>

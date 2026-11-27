@@ -35,7 +35,7 @@ function load(){
   try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
   if(!db)db=seed();
   COLLS.forEach(c=>db[c]=db[c]||[]);db.attendance=db.attendance||{};db.tkpi=db.tkpi||{};db.roles=db.roles||defaultRoles();
-  fixBlogDates();ensureTech();importWebsite();if(typeof ensureOps==='function')ensureOps();save();
+  fixBlogDates();ensureTech();importWebsite();if(typeof ensureOps==='function')ensureOps();if(typeof ensureExtras==='function')ensureExtras();save();
 }
 const BLOG_FIX={'Why every child should learn one art form':'2026-06-15','Inside the Kala Kendra recording studio':'2026-07-20'};
 function fixBlogDates(){(db.blogs||[]).forEach(b=>{if(BLOG_FIX[b.title])b.date=BLOG_FIX[b.title]})}
@@ -46,6 +46,8 @@ function save(){try{localStorage.setItem(K,JSON.stringify(db))}catch(e){toast('�
     blogs:db.blogs.filter(b=>b.status==='Published').sort(byDateDesc).map(b=>({title:b.title,cat:b.cat,date:b.date,cover:b.cover,art:b.art||'',body:b.body,source:b.source||'',source2:b.source2||''})),
     fees:db.courses.map(c=>({name:c.name,cat:c.cat,photo:c.photo||'',admission:c.admission,monthly:c.monthly,quarterly:c.quarterly,annual:c.annual})),
     achievers:db.achievers.filter(a=>a.show!=='No').map(a=>({name:a.name,seg:a.seg,title:a.title,org:a.org,place:a.place,year:a.year,course:a.course,photo:a.photo||''})),
+    certs:(db.certs||[]).map(c=>({code:c.code,name:c.name,type:c.type,detail:c.detail,date:c.date})),
+    today:{checkins:(db.stuChecks||[]).filter(c=>c.date===today()).length,learners:db.students.filter(s=>s.status==='Active').length,batches:db.batches.length,staff:(db.punches||[]).filter(p=>p.date===today()&&p.in).length,date:today()},
     events:db.events.filter(e=>e.date>=today()&&e.public!=='No').sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6)}))}catch(e){}}
 function importWebsite(){
   try{const w=JSON.parse(localStorage.getItem('kk_web_enquiries')||'[]');w.forEach(x=>db.leads.push({id:uid(),name:x.name,phone:x.phone,course:x.course,source:'Website',stage:'New',note:x.msg||'',date:(x.date||today()).slice(0,10)}));localStorage.removeItem('kk_web_enquiries')}catch(e){}
@@ -165,12 +167,12 @@ const E=()=>perm(cur)==='edit';
 function showLogin(){const L=$('#login');L.style.display='grid';
   if(/tech/i.test(location.hash)){L.innerHTML=`<div class="bx"><div class="brand" style="padding:0"><div class="m" style="background:#26365c">⚙</div><div><h2>Tech Console</h2></div></div><p style="color:var(--muted)">Kala Kendra OS · technical team</p>
     <select id="lu">${db.tech.users.map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join('')}</select><input id="lp" type="password" placeholder="Tech password" autocomplete="current-password"><button class="btn" id="lb" style="background:#26365c">Sign in</button><a href="#" onclick="resetFlow(true);return false" style="color:#26365c;font-size:13px;text-align:center">Forgot password?</a></div>`;
-    const go_=()=>{const t=db.tech.users.find(x=>x.id===$('#lu').value);if(t&&t.hash===hsh($('#lp').value)){me=techMe(t.id);sess(t.id);L.style.display='none';boot()}else toast('Wrong password')};
+    const go_=()=>{const t=db.tech.users.find(x=>x.id===$('#lu').value);if(typeof loginGuard==='function'&&!loginGuard(!!(t&&t.hash===hsh($('#lp').value))))return;if(t&&t.hash===hsh($('#lp').value)){me=techMe(t.id);sess(t.id);L.style.display='none';boot()}else toast('Wrong password')};
     $('#lb').onclick=go_;$('#lp').onkeydown=e=>{if(e.key==='Enter')go_()};setTimeout(()=>$('#lp').focus(),100);return}
   L.innerHTML=`<div class="bx"><div class="brand" style="padding:0"><div class="m">क</div><div><h2>Kala Kendra OS</h2></div></div><p style="color:var(--muted)">Sign in to continue</p>
   <select id="lu">${db.users.map(u=>`<option value="${u.id}">${esc(u.name)} — ${esc(u.role)}</option>`).join('')}</select><input id="lp" type="password" inputmode="numeric" placeholder="PIN"><button class="btn" id="lb">Sign in</button>
   <a href="#" onclick="resetFlow(false);return false" style="color:var(--deep);font-size:13px;text-align:center;font-weight:700">Forgot PIN? Reset via SMS / WhatsApp / Email</a><small style="color:var(--muted)">First time? Admin PIN is <b>1234</b> — change it in Team → Roles & Access.</small></div>`;
-  const go_=()=>{const u=byId('users',$('#lu').value);if(u&&String(u.pin)===$('#lp').value){me=u;sess(u.id);L.style.display='none';boot()}else toast('Wrong PIN')};
+  const go_=()=>{const u=byId('users',$('#lu').value);if(typeof loginGuard==='function'&&!loginGuard(!!(u&&String(u.pin)===$('#lp').value)))return;if(u&&String(u.pin)===$('#lp').value){me=u;sess(u.id);L.style.display='none';boot()}else toast('Wrong PIN')};
   $('#lb').onclick=go_;$('#lp').onkeydown=e=>{if(e.key==='Enter')go_()};setTimeout(()=>$('#lp').focus(),100)}
 function logout(){me=null;sess(null);showLogin()}
 /* ---------- PIN / password reset via SMS, WhatsApp or Email (every attempt is logged) ---------- */

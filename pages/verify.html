@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Verify certificate — Kala Kendra Raipur</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=DM+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:'DM Sans',sans-serif;background:#fbf3e4;color:#2a1a12;min-height:100vh;display:grid;place-items:center;padding:20px}
+.c{background:#fff;border:1px solid #e4d5bb;border-radius:24px;max-width:460px;width:100%;padding:30px;text-align:center;box-shadow:0 20px 50px rgba(60,20,10,.12)}
+.lg{width:58px;height:58px;border-radius:16px;background:#c4512b;color:#fff;font:34px 'Yatra One';display:grid;place-items:center;margin:0 auto 10px}
+h1{font:26px 'Yatra One';color:#7a1f1f}small{color:#6d5f52;letter-spacing:.2em;font-size:11px}
+.r{margin-top:22px;border-radius:18px;padding:20px}.ok{background:#e5f4ec;border:2px solid #1d7a4f}.bad{background:#fdecea;border:2px solid #b42318}
+.r h2{font-size:22px;margin-bottom:8px}.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06);text-align:left;gap:12px}
+input{width:100%;padding:12px;border:1px solid #e4d5bb;border-radius:12px;font:inherit;margin-top:18px;text-transform:uppercase}button{margin-top:10px;width:100%;padding:12px;border:0;border-radius:12px;background:#7a1f1f;color:#fff;font:700 15px 'DM Sans';cursor:pointer}
+p.n{font-size:12px;color:#6d5f52;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="c"><div class="lg">क</div><h1>कला केंद्र रायपुर</h1><small>CERTIFICATE VERIFICATION</small>
+<div id="out"></div>
+<input id="q" placeholder="Certificate code e.g. KK-26-AB12C"><button onclick="check(document.getElementById('q').value)">Verify</button>
+<p class="n">Scan the QR on any Kala Kendra certificate, or type its code.</p></div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function check(code){code=String(code||'').trim().toUpperCase();if(!code)return;let P={};try{P=JSON.parse(localStorage.getItem('kk_public')||'{}')}catch(e){}
+  const c=(P.certs||[]).find(x=>x.code===code);document.getElementById('q').value=code;
+  document.getElementById('out').innerHTML=c?`<div class="r ok"><h2>✅ Genuine certificate</h2><div class="row"><span>Name</span><b>${esc(c.name)}</b></div><div class="row"><span>Certificate</span><b>${esc(c.type)}</b></div><div class="row"><span>For</span><b>${esc(c.detail||'—')}</b></div><div class="row"><span>Issued on</span><b>${esc(c.date)}</b></div><div class="row"><span>Code</span><b>${esc(c.code)}</b></div></div>`
+  :`<div class="r bad"><h2>❌ Not found</h2><p>No certificate with code <b>${esc(code)}</b> was issued by Kala Kendra Raipur.</p></div>`}
+const c=new URLSearchParams(location.search).get('c');if(c)check(c);
+</script>
+</body>
+</html>

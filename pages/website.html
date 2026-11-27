@@ -215,6 +215,16 @@ label{font-size:12.5px}input,select,textarea{padding:10px 12px!important}
 .btn{transition:transform .2s ease,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(160,60,20,.25)}
 @media (prefers-reduced-motion:reduce){.ji::before{animation:none}.jl i{transition:none;width:100%}}
 
+
+.td{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px}.td b{display:block;font-size:28px;color:#fff;font-weight:800}.td span{font-size:12.5px;color:#cdbba0}
+@media(max-width:960px){#tdw{grid-template-columns:1fr 1fr}#tdw>div:first-child{grid-column:1/-1}}
+.galg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}.galg .gi{aspect-ratio:4/3;border-radius:18px;background:center/cover;cursor:zoom-in;position:relative;overflow:hidden;transition:transform .4s}.galg .gi:hover{transform:scale(1.03)}
+.galg .gi span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:12.5px;font-weight:600}
+@media(max-width:960px){.galg{grid-template-columns:1fr 1fr}}
+.ftabs{display:flex;gap:8px;flex-wrap:wrap}.ftabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:600 13.5px 'DM Sans';cursor:pointer}.ftabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+#lbx{position:fixed;inset:0;background:rgba(20,10,6,.92);z-index:200;display:none;place-items:center}#lbx.on{display:grid}#lbx figure{max-width:86vw;text-align:center}#lbx img{max-width:86vw;max-height:78vh;border-radius:16px;animation:lbin .35s}#lbx figcaption{color:#f3e2c4;margin-top:12px}
+@keyframes lbin{from{opacity:0;transform:scale(.94)}}.lbb{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+.suno{position:absolute;right:14px;bottom:14px;border:0;border-radius:999px;padding:7px 13px;background:var(--ink);color:#fff;font:700 12px 'DM Sans';cursor:pointer;z-index:4;display:flex;gap:6px;align-items:center}.suno.on{background:var(--saffron)}.suno.on::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:jpulse 1s infinite}
 /* 2-row grids with View all */
 .fees,.blogs{grid-template-columns:repeat(4,1fr)}
 @media(max-width:960px){.fees,.blogs{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fees,.blogs{grid-template-columns:1fr}}
@@ -286,6 +296,12 @@ label{font-size:12.5px}input,select,textarea{padding:10px 12px!important}
     </div></div>
   </div>
 </header>
+<section id="today" style="padding:26px 0;background:#2a1a12;color:#f3e2c4">
+  <div class="wrap" style="display:grid;grid-template-columns:auto repeat(4,1fr);gap:18px;align-items:center" id="tdw">
+    <div><span style="display:inline-flex;gap:8px;align-items:center;font-weight:800;letter-spacing:.15em;font-size:12px;color:#e8a33d"><i style="width:9px;height:9px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.25);animation:jpulse 2s infinite"></i>LIVE TODAY</span><h3 style="font-family:'Yatra One';font-size:24px;color:#fff;margin-top:4px">आज कला केंद्र में</h3></div>
+    <div class="td"><b id="td1">—</b><span>learners checked in</span></div><div class="td"><b id="td2">—</b><span>batches running</span></div><div class="td"><b id="td3">—</b><span>active learners</span></div><div class="td"><b id="td4" style="font-size:17px">—</b><span>next programme</span></div>
+  </div>
+</section>
 <div class="godna" style="background-image:var(--gd)"></div>
 
 <div class="strip"><div class="hi">गायन <span>✦</span> तबला <span>✦</span> हारमोनियम <span>✦</span> गिटार <span>✦</span> की-बोर्ड <span>✦</span> ड्रम <span>✦</span> बांसुरी <span>✦</span> शास्त्रीय नृत्य <span>✦</span> ओडिसी <span>✦</span> वेस्टर्न डांस <span>✦</span> ड्राइंग <span>✦</span> मूर्तिकला <span>✦</span> आर्ट एंड क्राफ्ट <span>✦</span> पंडवानी <span>✦</span> पंथी <span>✦</span> राउत नाचा <span>✦</span> करमा <span>✦</span> सुवा <span>✦</span> ढोकरा <span>✦</span> गायन <span>✦</span> तबला <span>✦</span> हारमोनियम <span>✦</span> गिटार <span>✦</span> की-बोर्ड <span>✦</span> ड्रम <span>✦</span> बांसुरी <span>✦</span> शास्त्रीय नृत्य <span>✦</span> ओडिसी <span>✦</span> वेस्टर्न डांस <span>✦</span> ड्राइंग <span>✦</span> मूर्तिकला <span>✦</span> आर्ट एंड क्राफ्ट <span>✦</span></div></div>
@@ -457,6 +473,17 @@ label{font-size:12.5px}input,select,textarea{padding:10px 12px!important}
   </div>
 </section>
 
+<section id="albums" style="padding:70px 0;background:var(--cream)">
+  <div class="wrap">
+    <span class="eyebrow">Event albums · झलकियाँ</span>
+    <h2 class="title">Moments from Kala Kendra</h2>
+    <p class="lead">Albums from our programmes. <small style="color:var(--muted)">(Sample illustrations — real event photos are added from the OS.)</small></p>
+    <div class="ftabs" id="galtabs" style="margin-top:18px"></div>
+    <div class="galg" id="galgrid"></div>
+  </div>
+</section>
+<div id="lbx" onclick="if(event.target===this)lbClose()"><button class="lbb" style="left:2vw" onclick="lbGo(-1)">‹</button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure><button class="lbb" style="right:2vw" onclick="lbGo(1)">›</button><button class="lbb" style="top:3vh;right:2vw;bottom:auto" onclick="lbClose()">✕</button></div>
+
 <section id="blog">
   <div class="wrap">
     <span class="eyebrow">Blog & Articles · लेख</span>
@@ -609,7 +636,7 @@ const courses=[
 ];
 const grid=document.getElementById('grid'),sel=document.getElementById('courseSel');
 const label={music:'Music',dance:'Dance',art:'Fine Arts'};
-function render(f){grid.innerHTML=courses.filter(c=>f==='all'||c.c===f).map(c=>`<div class="course"><span class="cat">${label[c.c]}</span><div class="img" style="background-image:url('${photoOf(c.n)}')"></div><div class="body"><h3>${c.e} ${c.n}</h3><div class="hi">${c.h}</div><p>${c.d}</p></div></div>`).join('')}
+function render(f){grid.innerHTML=courses.filter(c=>f==='all'||c.c===f).map(c=>`<div class="course"><span class="cat">${label[c.c]}</span><div class="img" style="background-image:url('${photoOf(c.n)}')"></div><div class="body"><h3>${c.e} ${c.n}</h3><div class="hi">${c.h}</div><p>${c.d}</p></div><button class="suno" onclick="event.stopPropagation();suno(this,'${c.n}')">▶ Suno</button></div>`).join('')}
 render('all');
 document.getElementById('folkgrid').innerHTML=FOLK.map(f=>`<div class="fk"><div class="img" style="background-image:url('${artURI(f.n)}')"></div><div class="t"><h3>${f.n}</h3><div class="hi">${f.h} · ${f.cg}</div><p>${f.d}</p></div></div>`).join('');
 ['Classical Dance','Tabla','Sculpture','Recording Studio','Guitar','Drawing & Painting','Karma Nritya'].forEach((n,i)=>{const g=document.querySelector('.g'+(i+1));if(g)g.style.background=`url("${artURI(n)}")`});
@@ -716,6 +743,38 @@ arm(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>n.n
 // godna parallax
 if(!RM){const gs=document.querySelectorAll('.godna');addEventListener('scroll',()=>gs.forEach(g=>g.style.setProperty('--gx',(-scrollY*0.4)+'px')),{passive:true})}
 
+
+// ---- today strip (from OS) ----
+(()=>{const T=PUB.today,ev=(PUB.events||[])[0];const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  set('td1',T&&T.date===new Date().toISOString().slice(0,10)?T.checkins:'42');set('td2',T?T.batches:'6');set('td3',T?T.learners:'300');set('td4',ev?ev.title+' · '+ev.date.slice(5).split('-').reverse().join('/'):'Rajyotsava practice · Sat')})();
+// ---- gallery + lightbox ----
+const ALB=[['Lokarpan · 10 Mar 2024',['Stage','Singing','Tabla','Recording Studio']],['Summer Camp 2026',['Summer Camp','Drawing & Painting','Guitar','Keyboard','Western Dance','Drums']],['Tiranga Shakti Fest',['Panthi Nritya','Raut Nacha','Karma Nritya','Flute']],['Guru Vandan Utsav',['Odissi','Classical Dance','Harmonium','Suwa Nritya','Pandwani','Singing']]];
+let galA=0,LB=[],lbI=0;
+function drawGal(){document.getElementById('galtabs').innerHTML=['All',...ALB.map(a=>a[0])].map((t,i)=>`<button class="${galA===i?'on':''}" onclick="galPick(${i})">${t}</button>`).join('');
+  LB=(galA?[ALB[galA-1]]:ALB).flatMap(([a,list])=>list.map(n=>({src:artURI(n),cap:a+' — '+n})));
+  document.getElementById('galgrid').innerHTML=LB.map((x,i)=>`<div class="gi" style="background-image:url('${x.src}')" onclick="lbOpen(${i})"><span>${x.cap}</span></div>`).join('')}
+function lbOpen(i){lbI=i;document.getElementById('lbx').classList.add('on');lbShow()}function lbShow(){const x=LB[lbI];const im=document.getElementById('lbimg');im.style.animation='none';im.offsetHeight;im.style.animation='';im.src=x.src;document.getElementById('lbcap').textContent=x.cap+'  ·  '+(lbI+1)+' / '+LB.length}
+function lbGo(d){lbI=(lbI+d+LB.length)%LB.length;lbShow()}function lbClose(){document.getElementById('lbx').classList.remove('on')}
+addEventListener('keydown',e=>{if(!document.getElementById('lbx').classList.contains('on'))return;if(e.key==='ArrowRight')lbGo(1);if(e.key==='ArrowLeft')lbGo(-1);if(e.key==='Escape')lbClose()});
+function galPick(i){galA=i;drawGal()}
+Object.assign(window,{lbOpen,lbGo,lbClose,galPick});drawGal();
+// ---- course sounds (synthesised, no files) ----
+let AC,sunoBtn;function suno(btn,name){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(sunoBtn)sunoBtn.classList.remove('on');sunoBtn=btn;btn.classList.add('on');const t0=AC.currentTime+.05,n=name.toLowerCase();
+  const out=AC.createGain();out.gain.value=.5;out.connect(AC.destination);
+  const tone=(f,t,d,type='sine',v=.4,glide)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(glide)o.frequency.exponentialRampToValueAtTime(glide,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)};
+  const noise=(t,d,v=.3,hp=4000)=>{const b=AC.createBuffer(1,AC.sampleRate*d,AC.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();f.type='highpass';f.frequency.value=hp;g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(out);s.start(t)};
+  const SA=[261.6,293.7,329.6,349.2,392,440,493.9,523.3];let len=2.2;
+  if(/tabla/.test(n)){[0,.25,.5,.62,.75,1,1.25,1.5,1.62,1.75].forEach((x,i)=>tone(i%3?320:110,t0+x,.35,'sine',.6,i%3?300:70))}
+  else if(/drum/.test(n)){[0,.5,1,1.5].forEach(x=>{tone(120,t0+x,.3,'sine',.8,45)});[.25,.75,1.25,1.75].forEach(x=>noise(t0+x,.15,.4,1500));[0,.125,.25,.375,.5,.625,.75,.875,1,1.125,1.25,1.375,1.5,1.625,1.75,1.875].forEach(x=>noise(t0+x,.04,.12,7000))}
+  else if(/flute|bansuri/.test(n)){[0,2,4,5,4,2,0].forEach((k,i)=>{const o=AC.createOscillator(),l=AC.createOscillator(),lg=AC.createGain(),g=AC.createGain(),t=t0+i*.32;o.frequency.value=SA[k]*2;l.frequency.value=5.5;lg.gain.value=6;l.connect(lg);lg.connect(o.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.06);g.gain.linearRampToValueAtTime(0,t+.34);o.connect(g);g.connect(out);o.start(t);l.start(t);o.stop(t+.4);l.stop(t+.4)});noise(t0,2.3,.03,3000)}
+  else if(/harmonium/.test(n)){[[0,2,4],[3,5,7],[4,6,1],[0,2,4]].forEach((ch,i)=>ch.forEach(k=>tone(SA[k],t0+i*.55,.6,'sawtooth',.08)))}
+  else if(/guitar/.test(n)){[0,4,7,4,0,4,7,12].forEach((st,i)=>{const f=196*Math.pow(2,st/12),t=t0+i*.22,N=Math.round(AC.sampleRate/f),b=AC.createBuffer(1,AC.sampleRate*1.2,AC.sampleRate),c=b.getChannelData(0);for(let j=0;j<N;j++)c[j]=Math.random()*2-1;for(let j=N;j<c.length;j++)c[j]=.497*(c[j-N]+c[j-N+1]);const s=AC.createBufferSource();s.buffer=b;s.connect(out);s.start(t)})}
+  else if(/keyboard|piano/.test(n)){[0,2,4,5,7,5,4,2,0].forEach((k,i)=>tone(SA[k%8]*(k>7?2:1),t0+i*.24,.5,'triangle',.35))}
+  else if(/sing|vocal/.test(n)){tone(130.8,t0,2.4,'sawtooth',.05);[0,1,2,3,4,3,2,1].forEach((k,i)=>tone(SA[k],t0+i*.28,.32,'sine',.35))}
+  else if(/dance|odissi|kathak|nritya/.test(n)){[0,.2,.4,.5,.6,.8,1,1.1,1.2,1.4,1.6,1.7,1.8].forEach(x=>{noise(t0+x,.12,.25,6000)});[0,.6,1.2].forEach(x=>tone(110,t0+x,.3,'sine',.5,60))}
+  else{[0,2,4,7].forEach((k,i)=>tone(SA[k%8],t0+i*.3,.6,'sine',.3));len=1.6}
+  setTimeout(()=>btn.classList.remove('on'),len*1000+300)}
+window.suno=suno;
 // 2-row grids with View all
 const VA={};function clamp(id){const g=document.getElementById(id);if(!g)return;const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length;const per=Math.max(cols*2,4);const kids=[...g.children].filter(k=>!k.classList.contains('vall'));
   kids.forEach((k,i)=>k.style.display=!VA[id]&&i>=per?'none':'');let v=g.nextElementSibling&&g.nextElementSibling.classList.contains('vall')?g.nextElementSibling:null;

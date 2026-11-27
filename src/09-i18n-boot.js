@@ -22,7 +22,7 @@ function setLang(l){LANG=l;$$('#langbtn .lb').forEach(x=>{const on=x.dataset.l==
 const GROUPS=['Overview','Academy','Finance','Team','Studio & Stock','Outreach','Communication','System'];
 PAGES.sort((a,b)=>GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group));
 const _perm=perm;perm=p=>TECH_ONLY.includes(p)&&!isTech()?'none':me&&(me.role==='Admin'||me.role==='Tech Manager')?'edit':_perm(p);
-const _go=go;go=p=>{_go(p);opsBell();navSearch()};
+const _go=go;go=p=>{_go(p);opsBell();navSearch();quickTools();applyLook()};
 function boot(){const sb=$('#side');$('#gd').style.backgroundImage=GODNA_STRIP('#f2c14e');if(!$('#langbtn')){const b=document.createElement('div');b.id='langbtn';b.style.cssText='display:flex;gap:6px;padding:10px 8px 0';b.innerHTML=`<button class="btn sm g lb" data-l="en" onclick="setLang('en')">English</button><button class="btn sm g lb" data-l="hi" onclick="setLang('hi')">हिंदी</button>`;sb.appendChild(b)}
   go(me.role==='Teacher'?'attendance':'dashboard');setLang(LANG);autoReminders();
   setInterval(()=>{const c=$('#clock');if(c)c.textContent=nowTime()},15000)}
