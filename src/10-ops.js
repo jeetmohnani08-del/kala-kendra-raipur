@@ -5,7 +5,7 @@
    ========================================================= */
 const OPS_COLLS=['stuChecks','leaves','payslips','equipReq','notices','notifs','groups','groupMsgs','vendors','purchases','tickets','techCharges','techBills'];
 const OPS_PAGES={stucheck:['Office','Teacher'],leaves:['Office','Teacher','Accountant'],payroll:['Accountant'],equipreq:['Office','Teacher','Studio Manager'],notices:['Office','Teacher','Accountant','Studio Manager'],groups:['Office','Teacher'],purchase:['Accountant','Office'],support:['Manager']};
-const TECH_ONLY=['gtdesk','officer','liveshow'];
+const TECH_ONLY=['gtdesk'];
 const LEAVE_TYPES={'Casual leave':12,'Sick leave':8,'Earned leave':15,'Unpaid leave':0};
 const SLA={'Urgent':1,'Very important':3,'Important':7};
 const PRI_PILL={'Urgent':'p-bad','Very important':'p-warn','Important':'p-blue'};

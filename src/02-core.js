@@ -35,7 +35,7 @@ function load(){
   try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
   if(!db)db=seed();
   COLLS.forEach(c=>db[c]=db[c]||[]);db.attendance=db.attendance||{};db.tkpi=db.tkpi||{};db.roles=db.roles||defaultRoles();
-  fixBlogDates();ensureTech();importWebsite();if(typeof ensureOps==='function')ensureOps();if(typeof ensureExtras==='function')ensureExtras();save();
+  fixBlogDates();ensureTech();importWebsite();if(typeof ensureOps==='function')ensureOps();if(typeof ensureExtras==='function')ensureExtras();if(typeof ensureRelease==='function')ensureRelease();save();
 }
 const BLOG_FIX={'Why every child should learn one art form':'2026-06-15','Inside the Kala Kendra recording studio':'2026-07-20'};
 function fixBlogDates(){(db.blogs||[]).forEach(b=>{if(BLOG_FIX[b.title])b.date=BLOG_FIX[b.title]})}

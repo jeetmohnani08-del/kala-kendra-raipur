@@ -2601,7 +2601,7 @@ function load(){
   try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
   if(!db)db=seed();
   COLLS.forEach(c=>db[c]=db[c]||[]);db.attendance=db.attendance||{};db.tkpi=db.tkpi||{};db.roles=db.roles||defaultRoles();
-  fixBlogDates();ensureTech();importWebsite();if(typeof ensureOps==='function')ensureOps();if(typeof ensureExtras==='function')ensureExtras();save();
+  fixBlogDates();ensureTech();importWebsite();if(typeof ensureOps==='function')ensureOps();if(typeof ensureExtras==='function')ensureExtras();if(typeof ensureRelease==='function')ensureRelease();save();
 }
 const BLOG_FIX={'Why every child should learn one art form':'2026-06-15','Inside the Kala Kendra recording studio':'2026-07-20'};
 function fixBlogDates(){(db.blogs||[]).forEach(b=>{if(BLOG_FIX[b.title])b.date=BLOG_FIX[b.title]})}
@@ -3188,7 +3188,7 @@ page('roles','🔐','Roles & Access','Users, PINs and what each role can see or 
 V.roles=()=>{const st=ST.roles=ST.roles||{tab:'u'};const tabs=`<div class="tabs"><button class="${st.tab==='u'?'on':''}" onclick="ST.roles.tab='u';rerender()">Users</button><button class="${st.tab==='m'?'on':''}" onclick="ST.roles.tab='m';rerender()">Permission matrix</button><button class="${st.tab==='r'?'on':''}" onclick="ST.roles.tab='r';rerender()">🔁 Reset log (${(db.resetLog||[]).filter(r=>!r.tech).length})</button></div>`;
   if(st.tab==='r')return tabs+`<div class="note b">Every PIN reset — by SMS, WhatsApp, email or by the Admin — is recorded here as a backup trail. PINs and codes are never stored in the log.</div>`+resetTable((db.resetLog||[]).filter(r=>!r.tech));
   if(st.tab==='u')return tabs+`<div class="note">Change the default PINs (Admin 1234, Office 1111, Accounts 2222, Teacher 3333, Studio 4444) before going live.</div>`+crud({coll:'users',cols:[['Name',u=>`<b>${esc(u.name)}</b>`],['Role',u=>esc(u.role)],['Linked staff',u=>esc(staffOf(u.staff)?.name||'—')],['Reset contact',u=>{const c=contactOf(u);return`<small>${c.phone?'📱 '+maskTo('sms',c.phone):''} ${c.email?'✉️ '+maskTo('email',c.email):''}${!c.phone&&!c.email?'<span style="color:var(--bad)">not set</span>':''}</small>`}],['PIN',u=>'••••']],actions:u=>E()?`<button class="btn sm g" onclick="adminReset('${u.id}')">Reset PIN</button>`:''});
-  return tabs+`<div class="note b">Tap a cell to cycle: — none → 👁 view → ✏️ edit. Admin always has full access.</div><div class="tbl mx"><table><tr><th>Module</th>${ROLE_NAMES.map(r=>`<th>${r}</th>`).join('')}</tr>${PAGES.filter(p=>!TECH_ONLY.includes(p.key)).map(p=>`<tr><td>${p.icon} ${p.title}</td>${ROLE_NAMES.map(r=>{const v=db.roles[r]?.[p.key]||'none';return`<td style="cursor:${E()&&r!=='Admin'?'pointer':'default'}" onclick="${E()&&r!=='Admin'?`cyclePerm('${r}','${p.key}')`:''}">${v==='edit'?'✏️':v==='view'?'👁':'—'}</td>`}).join('')}</tr>`).join('')}</table></div>`};
+  return tabs+`<div class="note b">Tap a cell to cycle: — none → 👁 view → ✏️ edit. Admin always has full access.</div><div class="tbl mx"><table><tr><th>Module</th>${ROLE_NAMES.map(r=>`<th>${r}</th>`).join('')}</tr>${PAGES.filter(p=>!techOnly(p.key)).map(p=>`<tr><td>${p.icon} ${p.title}</td>${ROLE_NAMES.map(r=>{const v=db.roles[r]?.[p.key]||'none';return`<td style="cursor:${E()&&r!=='Admin'?'pointer':'default'}" onclick="${E()&&r!=='Admin'?`cyclePerm('${r}','${p.key}')`:''}">${v==='edit'?'✏️':v==='view'?'👁':'—'}</td>`}).join('')}</tr>`).join('')}</table></div>`};
 function cyclePerm(r,p){const o=['none','view','edit'];db.roles[r]=db.roles[r]||{};db.roles[r][p]=o[(o.indexOf(db.roles[r][p]||'none')+1)%3];save();rerender()}
 
 /* =================== STUDIO & STOCK =================== */
@@ -3503,7 +3503,7 @@ function fresh(){if(!confirm('Remove all sample data? This cannot be undone.'))r
    ========================================================= */
 const OPS_COLLS=['stuChecks','leaves','payslips','equipReq','notices','notifs','groups','groupMsgs','vendors','purchases','tickets','techCharges','techBills'];
 const OPS_PAGES={stucheck:['Office','Teacher'],leaves:['Office','Teacher','Accountant'],payroll:['Accountant'],equipreq:['Office','Teacher','Studio Manager'],notices:['Office','Teacher','Accountant','Studio Manager'],groups:['Office','Teacher'],purchase:['Accountant','Office'],support:['Manager']};
-const TECH_ONLY=['gtdesk','officer','liveshow'];
+const TECH_ONLY=['gtdesk'];
 const LEAVE_TYPES={'Casual leave':12,'Sick leave':8,'Earned leave':15,'Unpaid leave':0};
 const SLA={'Urgent':1,'Very important':3,'Important':7};
 const PRI_PILL={'Urgent':'p-bad','Very important':'p-warn','Important':'p-blue'};
@@ -3791,9 +3791,9 @@ function speechTpl(o){const ev=byId('events',o.ev)||{title:'कार्यक�
   return`✨ ${ev.title} — कला केंद्र रायपुर\n\n${gn} जी की गरिमामयी उपस्थिति में हमारे नन्हे कलाकारों ने मंच पर छत्तीसगढ़ की माटी की खुशबू बिखेरी। 🎶💃\n\nहमर कला, हमर पहिचान 🙏\n\n#KalaKendraRaipur #Chhattisgarh #Raipur #CGCulture`}
 page('speech','🎤','Speech & Press Note','Welcome speech, vote of thanks, press note and social post — in Hindi, ready in one click','Outreach');
 V.speech=()=>{const st=ST.speech=ST.speech||{ev:db.events[0]?.id||'',guest:db.guests[0]?.id||'',type:'Welcome speech',out:''};
-  return`<div class="cols2" style="grid-template-columns:340px 1fr"><div class="card"><h3>What do you need?</h3><label>Programme<select onchange="ST.speech.ev=this.value">${db.events.map(e=>`<option value="${e.id}" ${e.id===st.ev?'selected':''}>${esc(e.title)}</option>`).join('')}</select></label>
-   <label>Chief guest<select onchange="ST.speech.guest=this.value">${db.guests.map(g=>`<option value="${g.id}" ${g.id===st.guest?'selected':''}>${esc(g.designation)}</option>`).join('')}</select></label>
-   <label>Type<select onchange="ST.speech.type=this.value">${['Welcome speech','Vote of thanks','Press note','Social media post'].map(x=>`<option ${x===st.type?'selected':''}>${x}</option>`).join('')}</select></label><button class="btn" style="width:100%;margin-top:8px" onclick="makeSpeech()">✨ Write it</button><p class="s" style="margin-top:8px">${S().aiKey?'Uses Claude AI.':'Uses built-in templates (AI writes freely once the tech team adds a key).'}</p></div>
+  return`<div class="cols2" style="grid-template-columns:340px 1fr"><div class="card"><h3>What do you need?</h3><label style="display:block;margin-top:10px">Programme<select style="width:100%;margin-top:4px" onchange="ST.speech.ev=this.value">${db.events.map(e=>`<option value="${e.id}" ${e.id===st.ev?'selected':''}>${esc(e.title)}</option>`).join('')}</select></label>
+   <label style="display:block;margin-top:10px">Chief guest<select style="width:100%;margin-top:4px" onchange="ST.speech.guest=this.value">${db.guests.map(g=>`<option value="${g.id}" ${g.id===st.guest?'selected':''}>${esc(g.designation)}</option>`).join('')}</select></label>
+   <label style="display:block;margin-top:10px">Type<select style="width:100%;margin-top:4px" onchange="ST.speech.type=this.value">${['Welcome speech','Vote of thanks','Press note','Social media post'].map(x=>`<option ${x===st.type?'selected':''}>${x}</option>`).join('')}</select></label><button class="btn" style="width:100%;margin-top:8px" onclick="makeSpeech()">✨ Write it</button><p class="s" style="margin-top:8px">${S().aiKey?'Uses Claude AI.':'Uses built-in templates (AI writes freely once the tech team adds a key).'}</p></div>
    <div class="card"><h3>Draft <span style="float:right"><button class="btn sm g" onclick="navigator.clipboard.writeText($('#spout').value);toast('Copied')">Copy</button> <button class="btn sm g" onclick="printHTML('Speech',letterhead()+'<div style=&quot;white-space:pre-wrap;font-size:17px;line-height:1.8&quot;>'+esc($('#spout').value)+'</div>')">🖨 Print</button></span></h3><textarea id="spout" rows="20" style="width:100%;font-size:15px;line-height:1.7">${esc(st.out)}</textarea></div></div>`};
 async function makeSpeech(){const st=ST.speech;toast('✨ Writing…');const ev=byId('events',st.ev),g=byId('guests',st.guest);
   st.out=await ai(`Write a ${st.type} in Hindi (Devanagari) for "${ev?.title}" at Kala Kendra Raipur on ${ev?.date} at ${ev?.venue}. Chief guest: ${g?.name&&g.name!=='(Name)'?g.name+', ':''}${g?.designation}. Facts you may use: inaugurated on 10 March 2024 by Chief Minister Vishnu Deo Sai; training in 12 art forms; Chhattisgarhi folk forms Panthi, Raut Nacha, Suwa. Formal, warm, 180–260 words. Plain text only.`,()=>speechTpl(st));rerender()}
@@ -3848,6 +3848,53 @@ function loginGuard(ok){const L=lockState();if(L.until>Date.now()){toast(`🔒 T
   if(ok){localStorage.setItem('kk_lock','{"n":0,"until":0}');return true}L.n++;if(L.n>=5){L.until=Date.now()+5*60000;L.n=0;toast('🔒 5 wrong attempts — sign-in locked for 5 minutes')}else toast(`Wrong PIN — ${5-L.n} attempt${5-L.n>1?'s':''} left`);localStorage.setItem('kk_lock',JSON.stringify(L));return false}
 let idleT=Date.now();['pointerdown','keydown','scroll'].forEach(ev=>addEventListener(ev,()=>idleT=Date.now(),{passive:true}));
 setInterval(()=>{if(me&&Date.now()-idleT>30*60000){idleT=Date.now();logout();toast('Signed out after 30 minutes of no activity')}},30000);
+/* =========================================================
+   MODULE RELEASE — every module moves Tech → Preview →
+   Approved → Live. Tech decides who previews; the client
+   approves; tech takes it live; live access = Roles & Access.
+   ========================================================= */
+const REL_FIXED=['gtdesk','modules'];             // always tech-only
+const REL_STAGES=['Tech','Preview','Approved','Live'];
+const REL_PILL={Tech:'p-vio',Preview:'p-warn',Approved:'p-blue',Live:'p-ok'};
+const REL_DATA={stucheck:['stuChecks'],leaves:['leaves'],payroll:['payslips'],equipreq:['equipReq'],purchase:['purchases'],notices:['notices'],groups:['groupMsgs'],support:['tickets'],certs:['certs'],speech:[],import:[]};
+function ensureRelease(){db.modStage=db.modStage||{};
+  if(!db.relSeeded){db.relSeeded=1;const set=(k,stage,to)=>db.modStage[k]={stage,previewTo:to||[],history:[{s:stage,d:today(),by:'G Tech'}]};
+    ['officer','liveshow'].forEach(k=>set(k,'Tech'));['speech','certs','import'].forEach(k=>set(k,'Preview',['Admin']))}}
+const stageOf=k=>REL_FIXED.includes(k)?'Tech':(db.modStage?.[k]?.stage||'Live');
+const techOnly=k=>REL_FIXED.includes(k)||stageOf(k)==='Tech';
+function inPreview(k){const m=db.modStage?.[k];return !!(m&&me&&(m.previewTo||[]).some(x=>x===me.role||x===me.id))}
+function relPerm(k,base){if(isTech())return'edit';const st=stageOf(k);if(st==='Tech')return'none';if(st==='Preview'||st==='Approved')return inPreview(k)?'edit':'none';return base(k)}
+function audKeys(m){const k=new Set();(m.previewTo||[]).forEach(x=>db.users.filter(u=>u.id===x||u.role===x).forEach(u=>{k.add('u:'+u.id);if(u.staff)k.add('t:'+u.staff)}));return[...k]}
+const audLabel=m=>(m.previewTo||[]).map(x=>byId('users',x)?.name||x).join(', ')||'—';
+function relLog(k,s,note){const m=db.modStage[k]=db.modStage[k]||{stage:'Live',previewTo:[],history:[]};m.history=m.history||[];m.history.push({s,d:today(),by:me.name,note:note||''})}
+
+/* ---------- banner inside a module that is not live yet ---------- */
+function releaseBanner(k){const st=stageOf(k);const old0=$('#relbar');if(old0)old0.remove();if(st==='Live'||REL_FIXED.includes(k)||!$('#view'))return;const m=db.modStage[k]||{};const old=$('#relbar');if(old)old.remove();
+  const b=document.createElement('div');b.id='relbar';b.className='note';b.style.cssText='display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px dashed '+(st==='Tech'?'#6b4fa3':'#b7791f');
+  b.innerHTML=st==='Tech'?`<span>🧑‍💻 <b>In development</b> — only the tech team can see this module.</span>`
+    :`<span>🧪 <b>PREVIEW · test data</b> — not live yet. Visible to: <b>${esc(audLabel(m))}</b>${st==='Approved'?` · ✅ approved by ${esc(m.approvedBy)} on ${m.approvedOn} — G Tech will take it live`:''}.</span>${st==='Preview'&&!isTech()?`<span><button class="btn sm t" onclick="relApprove('${k}')">✓ Approve for live</button> <button class="btn sm g" onclick="relChanges('${k}')">✎ Ask for changes</button></span>`:''}`;
+  $('#view').prepend(b)}
+function relApprove(k){const m=db.modStage[k];m.stage='Approved';m.approvedBy=me.name;m.approvedOn=today();relLog(k,'Approved');notify('gtech','Module approved — '+(PAGES.find(p=>p.key===k)?.title||k),'Approved by '+me.name+' · ready to go live');save();toast('✓ Approved — G Tech has been notified');go(k)}
+function relChanges(k){const t=prompt('What should change before this module goes live?');if(!t)return;relLog(k,'Changes requested',t);notify('gtech','Changes requested — '+(PAGES.find(p=>p.key===k)?.title||k),t);
+  db.tickets.push({id:uid(),no:'KK-T-'+String(db.tickets.length+1).padStart(3,'0'),type:'Change',priority:'Important',title:'Preview feedback — '+(PAGES.find(p=>p.key===k)?.title||k),desc:t,page:'OS — '+(PAGES.find(p=>p.key===k)?.title||k),raisedBy:me.name,date:today(),status:'Pending',target:addDays(7),assignee:'',charge:0,disc:100,timeline:[{s:'Pending',d:today(),by:me.name}]});save();toast('Sent to G Tech as a change request')}
+function relNavPills(){$$('#nav button').forEach(btn=>{const k=(btn.getAttribute('onclick')||'').match(/go\('([^']+)'\)/)?.[1];if(!k)return;const st=stageOf(k);const old=btn.querySelector('.relp');if(old)old.remove();if(st==='Live'||REL_FIXED.includes(k))return;
+  const s=document.createElement('span');s.className='relp';s.textContent=st==='Tech'?'DEV':st==='Preview'?'PREVIEW':'APPROVED';s.style.cssText=`margin-left:auto;font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:6px;background:${st==='Tech'?'#6b4fa3':st==='Preview'?'#b7791f':'#2f5d9a'};color:#fff`;btn.appendChild(s)})}
+
+/* ---------- Release manager (tech only) ---------- */
+function relAudience(k){const m=db.modStage[k]=db.modStage[k]||{stage:stageOf(k),previewTo:[],history:[]};const roles=[...new Set(db.users.map(u=>u.role))];
+  info('Who sees the preview — '+(PAGES.find(p=>p.key===k)?.title||k),`<p class="s">Pick roles (everyone with that role) and / or individual people.</p><div class="sec">Roles</div>${roles.map(r=>`<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" class="ra" value="${esc(r)}" style="width:auto" ${m.previewTo.includes(r)?'checked':''}>${esc(r)}</label>`).join('')}<div class="sec" style="margin-top:12px">People</div>${db.users.map(u=>`<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" class="ra" value="${u.id}" style="width:auto" ${m.previewTo.includes(u.id)?'checked':''}>${esc(u.name)} <small style="color:var(--muted)">· ${esc(u.role)}</small></label>`).join('')}`,
+  {extra:[['Save',()=>{m.previewTo=$$('.ra:checked').map(x=>x.value);relLog(k,'Audience',audLabel(m));save();$('#dlg').close();rerender()},'t']]})}
+function relMove(k,to){const m=db.modStage[k]=db.modStage[k]||{stage:stageOf(k),previewTo:[],history:[]};const title=PAGES.find(p=>p.key===k)?.title||k;
+  if(to==='Preview'){if(!m.previewTo.length){toast('Pick who sees the preview first');return relAudience(k)}m.stage='Preview';relLog(k,'Preview');notify(audKeys(m),'New module to preview — '+title,'Please check it with test data and approve or ask for changes.');save();toast('In preview — '+audLabel(m)+' notified');return rerender()}
+  if(to==='Live'){const cols=REL_DATA[k]||[];const n=sum(cols,c=>(db[c]||[]).length);
+    info('Take live — '+title,`<p>After go-live, access follows <b>Team → Roles & Access</b>.</p>${n?`<label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="relclr" style="width:auto"> Remove ${n} test record${n>1?'s':''} entered during preview</label>`:''}`,{extra:[['🚀 Go live',()=>{if($('#relclr')?.checked)cols.forEach(c=>db[c]=[]);m.stage='Live';m.liveOn=today();relLog(k,'Live');notify('mgmt',title+' is now live','Access follows Roles & Access.');save();$('#dlg').close();toast('🚀 '+title+' is live');rerender()},'t']]});return}
+  m.stage=to;relLog(k,to);save();rerender()}
+page('modules','🚦','Module Release','Tech → Preview (test data) → Approved → Live · who previews, who approves, who gets access','System');
+V.modules=()=>{const st=ST.modules=ST.modules||{f:''};const L=PAGES.filter(p=>!REL_FIXED.includes(p.key)&&(!st.f||stageOf(p.key)===st.f));const cnt=s=>PAGES.filter(p=>!REL_FIXED.includes(p.key)&&stageOf(p.key)===s).length;
+  return`<div class="note v">🔒 Tech team only. Every module follows: <b>🧑‍💻 Tech</b> (only us) → <b>🧪 Preview</b> (people you pick, test data, banner with Approve / Ask for changes) → <b>✅ Approved</b> (client said yes) → <b>🚀 Live</b> (access as per Roles & Access).</div>
+  <div class="kpis">${REL_STAGES.map(s=>`<div class="kpi" style="cursor:pointer;${st.f===s?'border-color:var(--deep)':''}" onclick="ST.modules.f=ST.modules.f==='${s}'?'':'${s}';rerender()"><span>${s}</span><b>${cnt(s)}</b><small>${st.f===s?'filtered ✕':'tap to filter'}</small></div>`).join('')}</div>
+  <div class="tbl"><table><tr><th>Module</th><th>Stage</th><th>Preview visible to</th><th>Approval</th><th>Move to</th></tr>${L.map(p=>{const s=stageOf(p.key),m=db.modStage[p.key]||{};const nx={Tech:['Preview'],Preview:['Tech','Live'],Approved:['Preview','Live'],Live:['Tech','Preview']}[s];
+    return`<tr><td>${p.icon} <b>${esc(p.title)}</b><br><small>${esc(p.group)}</small></td><td><span class="pill ${REL_PILL[s]}">${s}</span></td><td><small>${esc(audLabel(m))}</small> <button class="btn sm g" onclick="relAudience('${p.key}')">👥</button></td><td><small>${m.approvedBy?'✅ '+esc(m.approvedBy)+' · '+m.approvedOn:s==='Preview'?'⏳ waiting':'—'}</small></td><td style="white-space:nowrap">${nx.map(t=>`<button class="btn sm ${t==='Live'?'t':t==='Tech'?'g':''}" onclick="relMove('${p.key}','${t}')">${t==='Live'?'🚀 ':t==='Preview'?'🧪 ':'🧑‍💻 '}${t}</button>`).join(' ')}</td></tr>`}).join('')}</table></div>`};
 /* =================== LANGUAGE: English / हिंदी =================== */
 const HI={'Dashboard':'डैशबोर्ड','Today at Kala Kendra':'आज कला केंद्र में','Enquiries':'पूछताछ','Admissions & Learners':'प्रवेश एवं विद्यार्थी','Batches & Timetable':'बैच एवं समय-सारिणी','Attendance':'उपस्थिति','Exams, Results & Degrees':'परीक्षा, परिणाम एवं डिग्री','Student KPI & Best Performer':'विद्यार्थी KPI एवं श्रेष्ठ कलाकार','Resignation & Withdrawal':'त्यागपत्र एवं प्रवेश निरस्तीकरण','Fee Structure':'शुल्क संरचना','Fees — Paid & Balance':'शुल्क — जमा एवं बकाया','Auto Fee Reminders':'स्वचालित शुल्क अनुस्मारक','Invoices':'चालान (इनवॉइस)','Teachers & Staff':'शिक्षक एवं कर्मचारी','Teacher KPI':'शिक्षक KPI','Punch In / Out':'पंच इन / आउट','Roles & Access':'भूमिका एवं अनुमति','Recording Studio':'रिकॉर्डिंग स्टूडियो','Instruments & Maintenance':'वाद्य यंत्र एवं मरम्मत','Uniform & ID Cards':'यूनिफॉर्म एवं पहचान पत्र','Event Calendar & Fests':'कार्यक्रम कैलेंडर एवं उत्सव','Guests & Invitations':'अतिथि एवं निमंत्रण','Gifting':'उपहार','WhatsApp & Email Marketing':'व्हाट्सऐप एवं ईमेल मार्केटिंग','Social Inbox':'सोशल इनबॉक्स','Blogs & Articles':'ब्लॉग एवं लेख','Content Studio':'कंटेंट स्टूडियो','Reports':'रिपोर्ट','Settings':'सेटिंग्स',
  'Overview':'अवलोकन','Academy':'अकादमी','Finance':'वित्त','Team':'टीम','Studio & Stock':'स्टूडियो एवं स्टॉक','Outreach':'प्रचार','System':'सिस्टम',
@@ -3871,8 +3918,8 @@ function setLang(l){LANG=l;$$('#langbtn .lb').forEach(x=>{const on=x.dataset.l==
 /* =================== BOOT =================== */
 const GROUPS=['Overview','Academy','Finance','Team','Studio & Stock','Outreach','Communication','System'];
 PAGES.sort((a,b)=>GROUPS.indexOf(a.group)-GROUPS.indexOf(b.group));
-const _perm=perm;perm=p=>TECH_ONLY.includes(p)&&!isTech()?'none':me&&(me.role==='Admin'||me.role==='Tech Manager')?'edit':_perm(p);
-const _go=go;go=p=>{_go(p);opsBell();navSearch();quickTools();applyLook()};
+const _perm=perm;perm=p=>relPerm(p,k=>me&&(me.role==='Admin'||me.role==='Tech Manager')?'edit':_perm(k));
+const _go=go;go=p=>{_go(p);opsBell();navSearch();quickTools();applyLook();releaseBanner(p);relNavPills()};
 function boot(){const sb=$('#side');$('#gd').style.backgroundImage=GODNA_STRIP('#f2c14e');if(!$('#langbtn')){const b=document.createElement('div');b.id='langbtn';b.style.cssText='display:flex;gap:6px;padding:10px 8px 0';b.innerHTML=`<button class="btn sm g lb" data-l="en" onclick="setLang('en')">English</button><button class="btn sm g lb" data-l="hi" onclick="setLang('hi')">हिंदी</button>`;sb.appendChild(b)}
   go(me.role==='Teacher'?'attendance':'dashboard');setLang(LANG);autoReminders();
   setInterval(()=>{const c=$('#clock');if(c)c.textContent=nowTime()},15000)}
