@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kala Kendra OS — Raipur</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Tiro+Devanagari+Hindi&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1a12;--paper:#fbf3e4;--cream:#f3e2c4;--saffron:#c4512b;--deep:#7a1f1f;--teal:#2f6b4f;--gold:#e8a33d;--muted:#6d5f52;--line:#e4d5bb;--ok:#1d7a4f;--warn:#b7791f;--bad:#b42318}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:14.5px}
+.hi{font-family:'Tiro Devanagari Hindi',serif}
+#app{display:flex;min-height:100vh}
+aside{width:244px;background:var(--deep);color:var(--cream);padding:18px 12px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:40;transition:.25s;overflow-y:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 16px}
+.brand .m{width:38px;height:38px;border-radius:12px;background:var(--saffron);display:grid;place-items:center;font-family:'Yatra One';font-size:20px;color:#fff;flex:0 0 38px}
+.brand b{font-family:'Yatra One';font-weight:400;font-size:20px;display:block;line-height:1}
+.brand small{font-size:10px;letter-spacing:.16em;opacity:.7}
+.grp{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.5;padding:12px 12px 4px}
+aside button{all:unset;display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:500;opacity:.85;font-size:13.5px}
+aside button:hover{background:rgba(255,255,255,.08);opacity:1}
+aside button.on{background:var(--paper);color:var(--deep);opacity:1;font-weight:700}
+aside button .n{margin-left:auto;background:var(--saffron);color:#fff;border-radius:999px;font-size:10.5px;padding:1px 7px}
+.me{margin-top:14px;padding:12px;border-radius:12px;background:rgba(255,255,255,.07);font-size:12.5px}
+.me b{display:block;font-size:13.5px}
+main{flex:1;margin-left:244px;padding:24px 28px 90px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.top h1{font-family:'Yatra One';font-weight:400;font-size:29px;color:var(--deep);line-height:1.1}
+.top p{color:var(--muted);font-size:13px}
+#pa{display:flex;gap:8px;flex-wrap:wrap}
+.menu{display:none;background:none;border:0;font-size:24px;cursor:pointer}
+.btn{text-decoration:none;display:inline-block;border:0;border-radius:999px;padding:10px 18px;font:700 13.5px 'DM Sans';cursor:pointer;background:var(--saffron);color:#fff;white-space:nowrap}
+.btn:hover{filter:brightness(.95)}
+.btn.g{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.t{background:var(--teal)}
+.btn.d{background:var(--deep)}
+.btn.sm{padding:5px 11px;font-size:12px}
+.btn.r{background:#fff;color:var(--bad);border:1.5px solid #f3c7c2}
+.btn.ai{background:linear-gradient(90deg,#5b3fd1,#c94fd8)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.kpi span{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.kpi b{display:block;font-family:'Yatra One';font-weight:400;font-size:30px;margin-top:2px;color:var(--teal)}
+.kpi small{color:var(--muted)}
+.cols{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;min-width:0}
+.card h3{font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card p.s{color:var(--muted);font-size:13px;margin-bottom:10px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.bar span{width:130px;flex:0 0 130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar i{height:11px;border-radius:6px;background:linear-gradient(90deg,var(--saffron),var(--gold));display:block;min-width:3px}
+.bar em{font-style:normal;color:var(--muted);margin-left:auto;white-space:nowrap}
+.list .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.list .it:last-child{border:0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.tools input,.tools select{padding:9px 14px;border:1.5px solid var(--line);border-radius:999px;font:14px 'DM Sans';background:#fff;min-width:0}
+.tools input[type=search]{flex:1;min-width:180px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:1.5px solid var(--line);background:#fff;padding:7px 15px;border-radius:999px;font:600 13px 'DM Sans';cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tbl{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:18px}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:11px 13px;background:var(--cream);white-space:nowrap}
+td{padding:10px 13px;border-top:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:#fffaf2}
+td small{color:var(--muted)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--cream);white-space:nowrap}
+.p-ok{background:#e3f3ea;color:var(--ok)}.p-warn{background:#fdf1d8;color:var(--warn)}.p-bad{background:#fde7e4;color:var(--bad)}.p-blue{background:#e2eefc;color:#1d4f91}.p-vio{background:#efe6fd;color:#5b3fd1}
+.empty{padding:34px;text-align:center;color:var(--muted)}
+.kanban{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.col{background:var(--cream);border-radius:16px;padding:12px;min-height:180px}
+.col h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between}
+.lead{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;border:1px solid var(--line);font-size:13px}
+.lead b{display:block;font-size:14px}
+.a{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.att{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.att label{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:500}
+.att input{width:20px;height:20px;accent-color:var(--ok)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.slot{border-radius:14px;padding:12px;border:1.5px dashed var(--line);background:#fff;font-size:13px;cursor:pointer}
+.slot.b{border-style:solid;background:#fdeee4;border-color:#f3c6a8}
+.slot b{display:block}
+dialog{border:0;border-radius:22px;padding:0;width:min(600px,95vw);box-shadow:0 30px 80px rgba(0,0,0,.25);max-height:92vh}
+dialog.wide{width:min(900px,96vw)}
+dialog::backdrop{background:rgba(26,19,16,.45)}
+dialog form{padding:22px;display:grid;gap:11px}
+dialog h2{font-family:'Yatra One';font-weight:400;color:var(--deep);font-size:23px}
+dialog label{font-size:12px;font-weight:700;display:grid;gap:4px}
+dialog .sec{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--saffron);font-weight:700;margin-top:6px;grid-column:1/-1}
+input,select,textarea{font:14px 'DM Sans'}
+dialog input,dialog select,dialog textarea{padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);width:100%}
+dialog input[type=checkbox]{width:18px;height:18px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acts{display:flex;justify-content:flex-end;gap:8px;margin-top:6px;flex-wrap:wrap;position:sticky;bottom:-22px;background:#fff;padding:10px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:.3s;z-index:999;max-width:90vw;text-align:center}
+.toast.s{transform:translateX(-50%) translateY(0)}
+.note{background:#fdf1d8;color:#7a4b06;border-radius:12px;padding:10px 14px;font-size:12.5px;margin-bottom:14px;line-height:1.5}
+.note.v{background:#efe6fd;color:#3d2a8f}
+.note.b{background:#e2eefc;color:#1d4f91}
+.mx{display:grid;gap:0;overflow-x:auto}
+.mx table{min-width:700px}
+.mx td,.mx th{text-align:center}
+.mx td:first-child,.mx th:first-child{text-align:left}
+.punch{display:grid;place-items:center;text-align:center;padding:30px 10px}
+.punch .big{width:170px;height:170px;border-radius:50%;border:0;font:700 20px 'DM Sans';color:#fff;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.idgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.idc{width:230px;height:360px;border-radius:16px;overflow:hidden;position:relative;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:12px;display:flex;flex-direction:column;align-items:center}
+.idc .hd{width:100%;padding:28px 10px 34px;text-align:center;color:#fff}
+.idc .hd b{font-family:'Yatra One';font-weight:400;font-size:19px;display:block;line-height:1.1}
+.idc .ph{width:92px;height:92px;border-radius:50%;margin-top:-30px;border:4px solid #fff;background:#ddd center/cover;display:grid;place-items:center;font-size:34px;font-weight:700;color:#fff}
+.idc .nm{font-weight:700;font-size:16px;margin-top:8px;text-align:center;padding:0 8px}
+.idc .rw{width:86%;display:flex;justify-content:space-between;border-bottom:1px dashed #ddd;padding:4px 0}
+.idc .ft{margin-top:auto;width:100%;padding:7px;text-align:center;color:#fff;font-size:10.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{background:var(--cream);border-radius:999px;padding:3px 10px;font-size:12px}
+.msg{display:flex;gap:12px;padding:12px;border-bottom:1px solid var(--line);cursor:pointer}
+.msg:hover{background:#fffaf2}
+.msg .av{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:700;flex:0 0 40px;font-size:13px}
+.msg .bd{flex:1;min-width:0}
+.msg .bd p{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg.un b{color:var(--deep)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .d{background:#fff;border:1px solid var(--line);border-radius:10px;min-height:86px;padding:6px;font-size:11.5px}
+.cal .d.x{opacity:.35}
+.cal .d b{font-size:12px}
+.cal .e{background:var(--cream);border-radius:6px;padding:2px 5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal .h{text-align:center;font-weight:700;font-size:11px;color:var(--muted)}
+.thumb{width:46px;height:36px;border-radius:9px;background:center/cover;display:inline-block;vertical-align:middle;margin-right:8px;border:1px solid var(--line)}
+.hero{border-radius:20px;background:center/cover;min-height:130px;margin-bottom:16px;display:flex;align-items:flex-end;padding:18px 22px;color:#fff;position:relative;overflow:hidden}.hero b{font-family:'Tiro Devanagari Hindi',serif;font-size:26px;text-shadow:0 2px 10px rgba(0,0,0,.6);position:relative}.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,26,18,.85),rgba(42,26,18,.1))}.hero span{position:relative;display:block;font-size:13px;opacity:.9}
+.login{position:fixed;inset:0;background:radial-gradient(circle at 20% 20%,#c4512b,#7a1f1f 60%);display:grid;place-items:center;z-index:500;padding:20px}
+.login .bx{background:var(--paper);border-radius:26px;padding:30px;width:min(380px,100%);display:grid;gap:12px}
+.login h2{font-family:'Yatra One';font-weight:400;color:var(--deep);font-size:30px}
+.login select,.login input{padding:12px;border:1.5px solid var(--line);border-radius:12px;width:100%}
+.medal{font-size:30px}
+.lb{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.lb .rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--cream)}
+.prog{height:8px;border-radius:5px;background:var(--cream);overflow:hidden;flex:1}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#3aa59a)}
+@media(max-width:1000px){
+  aside{transform:translateX(-110%);visibility:hidden}aside.open{visibility:visible}aside.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  main{margin-left:0;padding:16px 14px 90px}.menu{display:block}
+  .kpis{grid-template-columns:1fr 1fr}.cols,.cols2{grid-template-columns:1fr}
+  .kanban{grid-template-columns:1fr 1fr}
+  .cal .d{min-height:60px;font-size:10px}.cal .e{display:none}.cal .d.has{background:#fdeee4}
+}
+@media(max-width:560px){.kanban,.fg{grid-template-columns:1fr}.top h1{font-size:23px}.kpi b{font-size:24px}}
+@media print{aside,.top,.tools,.tabs,.no-print,.toast{display:none!important}main{margin:0;padding:0}}
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="side">
+  <div class="brand"><div class="m">क</div><div><b>Kala Kendra</b><small>OPERATING SYSTEM</small></div></div>
+  <div id="gd" style="height:20px;margin:0 6px 6px;background-repeat:repeat-x;background-size:26px 22px;opacity:.9"></div>
+  <nav id="nav"></nav>
+  <div class="me" id="me"></div>
+</aside>
+<main>
+  <div class="top">
+    <div style="display:flex;gap:12px;align-items:center"><button class="menu" onclick="side.classList.toggle('open')">☰</button><div><h1 id="pt">Dashboard</h1><p id="ps"></p></div></div>
+    <div id="pa"></div>
+  </div>
+  <div id="view"></div>
+</main>
+</div>
+<dialog id="dlg"><form method="dialog" id="df"></form></dialog>
+<div class="toast" id="toast"></div>
+<div class="login" id="login" style="display:none"></div>
+<script>

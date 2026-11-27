@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#7a1f1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Kala Kendra App — Students & Teachers</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Tiro+Devanagari+Hindi&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2a1a12;--paper:#fbf3e4;--cream:#f3e2c4;--saffron:#c4512b;--deep:#7a1f1f;--teal:#2f6b4f;--gold:#e8a33d;--muted:#6d5f52;--line:#e4d5bb;--ok:#1d7a4f;--bad:#b42318;--warn:#b7791f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:#2a1d18;color:var(--ink);font-size:15px}
+.phone{max-width:480px;margin:0 auto;min-height:100vh;background:var(--paper);position:relative;padding-bottom:84px}
+header{background:var(--gd) repeat-x 0 8px/26px 22px,linear-gradient(135deg,var(--deep),var(--saffron));padding-top:34px!important;color:#fff;padding:20px 20px 46px;border-radius:0 0 28px 28px}
+header .r{display:flex;justify-content:space-between;align-items:center}
+header h1{font-family:'Yatra One';font-weight:400;font-size:24px}
+header p{opacity:.85;font-size:13px}
+.lg{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:999px;padding:6px 12px;font:700 12px 'DM Sans';cursor:pointer}
+main{padding:0 16px;margin-top:-30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.card h3{font-size:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.st{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px}
+.st span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.st b{display:block;font-family:'Yatra One';font-weight:400;font-size:26px;color:var(--teal)}
+.it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.it:last-child{border:0}
+.it small{color:var(--muted)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--cream)}
+.ok{background:#e3f3ea;color:var(--ok)}.bad{background:#fde7e4;color:var(--bad)}.warn{background:#fdf1d8;color:var(--warn)}
+nav.tb{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:20}
+nav.tb button{all:unset;display:grid;place-items:center;font-size:10.5px;font-weight:700;color:var(--muted);gap:2px;cursor:pointer;min-width:56px}
+nav.tb button i{font-style:normal;font-size:21px}
+nav.tb button.on{color:var(--deep)}
+.btn{border:0;border-radius:999px;padding:12px 18px;font:700 14px 'DM Sans';cursor:pointer;background:var(--saffron);color:#fff;width:100%}
+.btn.g{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn.t{background:var(--teal)}
+input,select{width:100%;padding:13px;border:1.5px solid var(--line);border-radius:14px;font:15px 'DM Sans';background:var(--paper);margin-top:6px}
+label{font-size:12.5px;font-weight:700;display:block;margin-top:10px}
+.cimg{height:120px;border-radius:14px;background:center/cover;margin-bottom:10px}
+.login{min-height:100vh;background:var(--gd) repeat-x 0 14px/26px 22px,radial-gradient(circle at 20% 10%,#c4512b,#7a1f1f 65%);display:grid;place-items:center;padding:20px}
+.login .bx{background:var(--paper);border-radius:28px;padding:26px;width:100%;max-width:400px}
+.login h1{font-family:'Yatra One';font-weight:400;color:var(--deep);font-size:30px}
+.seg{display:flex;background:var(--cream);border-radius:999px;padding:4px;margin:14px 0}
+.seg button{flex:1;border:0;background:none;padding:10px;border-radius:999px;font:700 14px 'DM Sans';cursor:pointer}
+.seg button.on{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;margin:6px auto}
+.ring div{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:'Yatra One';font-size:28px;color:var(--teal)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
+.days span{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;font-size:11px;background:var(--cream)}
+.days .p{background:#cfeedd;color:var(--ok);font-weight:700}.days .a{background:#fbd5d0;color:var(--bad);font-weight:700}
+.idc{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.15);text-align:center;max-width:300px;margin:0 auto}
+.idc .hd{background:linear-gradient(135deg,var(--deep),var(--saffron));color:#fff;padding:16px 10px 46px}
+.idc .hd b{font-family:'Tiro Devanagari Hindi';font-size:22px;display:block}
+.idc .ph{width:110px;height:110px;border-radius:50%;margin:-40px auto 0;border:5px solid #fff;background:var(--deep) center/cover;display:grid;place-items:center;color:#fff;font-size:38px;font-weight:700}
+.idc .rw{display:flex;justify-content:space-between;padding:7px 22px;border-bottom:1px dashed #eee;font-size:13.5px}
+.att label{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px;font-size:15px;font-weight:500}
+.att input{width:24px;height:24px;margin:0;accent-color:var(--ok)}
+.big{width:180px;height:180px;border-radius:50%;border:0;color:#fff;font:700 21px 'DM Sans';cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.2);display:block;margin:16px auto}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(200px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transition:.3s;z-index:99;max-width:90vw;text-align:center}
+.toast.s{transform:translateX(-50%) translateY(0)}
+.empty{text-align:center;color:var(--muted);padding:20px}
+.note{background:#fdf1d8;color:#7a4b06;border-radius:14px;padding:12px;font-size:13px;margin-bottom:12px}
+.sc{display:flex;gap:10px;align-items:center;padding:8px 0}
+.sc .b{flex:1;height:9px;border-radius:5px;background:var(--cream);overflow:hidden}.sc .b i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#3aa59a)}
+.lsw2{display:inline-flex;background:rgba(255,255,255,.2);border-radius:999px;padding:3px}.lsw2 button{border:0;background:none;color:#fff;font:700 12px 'DM Sans';padding:5px 10px;border-radius:999px;cursor:pointer}.lsw2 button.on{background:#fff;color:var(--deep)}.login .lsw2{background:var(--cream)}.login .lsw2 button{color:var(--deep)}.login .lsw2 button.on{background:var(--deep);color:#fff}
+</style>
+</head>
+<body>
+<div style="position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:9999;background:#2a1a12;color:#f3e2c4;font:600 11px 'DM Sans',sans-serif;padding:3px 12px;border-radius:0 0 10px 10px;opacity:.85;pointer-events:none">Demo preview · sample data</div>
+<div id="root"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* =========================================================
+   KALA KENDRA — original Chhattisgarhi folk-style illustrations
+   Godna (tattoo) borders, Bastar Dhokra figures, terracotta palette.
+   All artwork is drawn in code (no external images needed).
+   ========================================================= */
+const CGP={terra:'#b5482a',mahua:'#e8a33d',sal:'#2f6b4f',indigo:'#26365c',haldi:'#f2c14e',kum:'#a3242b',clay:'#d9895b',cream:'#fbf1df',ink:'#2a1a12',brass:'#c8962e'};
+const ART=(()=>{
+  const W=400,H=300;
+  const godna=(y,c,flip)=>{let s='';for(let x=10;x<W;x+=26){s+=`<path d="M${x} ${y} l9 ${flip?-11:11} l9 ${flip?11:-11}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round"/><circle cx="${x+9}" cy="${y+(flip?-17:17)}" r="2.3" fill="${c}"/>`}return s};
+  const dots=(c)=>{let s='';for(let i=0;i<26;i++){s+=`<circle cx="${(i*67)%W}" cy="${40+(i*41)%220}" r="${1.4+(i%3)}" fill="${c}" opacity=".25"/>`}return s};
+  const sun=(x,y,r,c)=>{let s=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=`<line x1="${x+Math.cos(a)*(r+5)}" y1="${y+Math.sin(a)*(r+5)}" x2="${x+Math.cos(a)*(r+14)}" y2="${y+Math.sin(a)*(r+14)}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`}return s};
+  const frame=(bg1,bg2,line,body)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/>${dots(line)}${godna(14,line)}${godna(H-14,line,1)}${body}</svg>`;
+  /* Dhokra-style human: head, spiral body, stick limbs. pose: up|side|hold|dance|sit */
+  const fig=(x,y,s,c,pose='side',skirt)=>{const k=v=>v*s;let arms='';
+    if(pose==='up')arms=`<path d="M${x} ${y+k(20)} l${k(-22)} ${k(-26)} M${x} ${y+k(20)} l${k(22)} ${k(-26)}"/>`;
+    else if(pose==='dance')arms=`<path d="M${x} ${y+k(20)} l${k(-26)} ${k(-8)} l${k(-6)} ${k(-16)} M${x} ${y+k(20)} l${k(24)} ${k(12)}"/>`;
+    else if(pose==='hold')arms=`<path d="M${x} ${y+k(20)} l${k(-18)} ${k(14)} l${k(16)} ${k(6)} M${x} ${y+k(20)} l${k(18)} ${k(14)} l${k(-14)} ${k(6)}"/>`;
+    else arms=`<path d="M${x} ${y+k(20)} l${k(-24)} ${k(14)} M${x} ${y+k(20)} l${k(24)} ${k(14)}"/>`;
+    const legs=pose==='sit'?`<path d="M${x-k(18)} ${y+k(64)} h${k(36)}"/>`:`<path d="M${x-k(6)} ${y+k(58)} l${k(-8)} ${k(26)} M${x+k(6)} ${y+k(58)} l${k(8)} ${k(26)}"/>`;
+    const bodyShape=skirt?`<path d="M${x} ${y+k(14)} L${x-k(22)} ${y+k(62)} L${x+k(22)} ${y+k(62)} Z" fill="${skirt}" stroke="${c}"/>`:`<path d="M${x} ${y+k(14)} q${k(-14)} ${k(22)} 0 ${k(44)} q${k(14)} ${k(-22)} 0 ${k(-44)}" fill="${c}"/>`;
+    const spiral=`<path d="M${x} ${y+k(34)} m${k(-5)} 0 a${k(5)} ${k(5)} 0 1 1 ${k(5)} ${k(5)}" fill="none" stroke="${CGP.cream}" stroke-width="${k(1.6)}"/>`;
+    return`<g stroke="${c}" stroke-width="${k(4)}" stroke-linecap="round" fill="none"><circle cx="${x}" cy="${y}" r="${k(9)}" fill="${c}"/>${bodyShape}${arms}${legs}</g>${skirt?'':spiral}`};
+  const note=(x,y,c)=>`<g fill="${c}" stroke="${c}" stroke-width="3"><circle cx="${x}" cy="${y}" r="6"/><line x1="${x+6}" y1="${y}" x2="${x+6}" y2="${y-24}"/><path d="M${x+6} ${y-24} q10 4 12 14" fill="none"/></g>`;
+  const A={};
+  A['Singing']=frame(CGP.terra,CGP.kum,CGP.haldi,sun(300,95,26,CGP.haldi)+fig(150,110,1.5,CGP.cream,'up')+note(240,150,CGP.cream)+note(275,190,CGP.haldi)+note(215,205,CGP.cream));
+  A['Tabla']=frame(CGP.indigo,'#141d33',CGP.mahua,`<g><ellipse cx="160" cy="150" rx="52" ry="16" fill="${CGP.mahua}"/><path d="M108 150 q6 70 52 72 q46 -2 52 -72" fill="${CGP.terra}"/><ellipse cx="160" cy="150" rx="22" ry="7" fill="${CGP.ink}"/><ellipse cx="258" cy="160" rx="44" ry="14" fill="${CGP.mahua}"/><path d="M214 160 q-6 62 44 62 q50 0 44 -62" fill="${CGP.brass}"/><ellipse cx="258" cy="160" rx="18" ry="6" fill="${CGP.ink}"/>${[0,1,2,3,4,5].map(i=>`<line x1="${118+i*17}" y1="160" x2="${126+i*14}" y2="214" stroke="${CGP.cream}" stroke-width="2"/>`).join('')}</g>`);
+  A['Harmonium']=frame(CGP.sal,'#173b2b',CGP.haldi,`<rect x="100" y="120" width="200" height="90" rx="10" fill="${CGP.terra}"/><rect x="112" y="132" width="176" height="34" fill="${CGP.cream}"/>${[...Array(11)].map((_,i)=>`<rect x="${114+i*16}" y="132" width="14" height="34" fill="#fff" stroke="${CGP.ink}" stroke-width="1"/>${i%7!==2&&i%7!==6?`<rect x="${124+i*16}" y="132" width="8" height="20" fill="${CGP.ink}"/>`:''}`).join('')}${[0,1,2,3,4,5,6].map(i=>`<path d="M${110+i*28} 178 l14 22 l14 -22" fill="none" stroke="${CGP.haldi}" stroke-width="3"/>`).join('')}`);
+  A['Guitar']=frame(CGP.mahua,CGP.terra,CGP.cream,`<g transform="rotate(-30 200 160)"><rect x="192" y="40" width="16" height="110" fill="${CGP.ink}"/><rect x="186" y="28" width="28" height="22" rx="4" fill="${CGP.ink}"/><ellipse cx="200" cy="190" rx="54" ry="46" fill="${CGP.kum}"/><ellipse cx="200" cy="148" rx="38" ry="32" fill="${CGP.kum}"/><circle cx="200" cy="170" r="14" fill="${CGP.ink}"/>${[0,1,2,3].map(i=>`<line x1="${195+i*3.5}" y1="40" x2="${195+i*3.5}" y2="215" stroke="${CGP.haldi}" stroke-width="1"/>`).join('')}</g>`);
+  A['Keyboard']=frame(CGP.indigo,CGP.sal,CGP.haldi,`<rect x="60" y="120" width="280" height="80" rx="8" fill="${CGP.ink}"/>${[...Array(14)].map((_,i)=>`<rect x="${68+i*19}" y="142" width="17" height="52" fill="${CGP.cream}"/>${[0,1,3,4,5].includes(i%7)&&i<13?`<rect x="${79+i*19}" y="142" width="11" height="32" fill="${CGP.ink}"/>`:''}`).join('')}<circle cx="90" cy="131" r="5" fill="${CGP.mahua}"/><circle cx="110" cy="131" r="5" fill="${CGP.terra}"/>`);
+  A['Drums']=frame(CGP.kum,'#5a1316',CGP.mahua,`<g><path d="M90 140 h90 v60 q-45 18 -90 0 z" fill="${CGP.mahua}"/><ellipse cx="135" cy="140" rx="45" ry="12" fill="${CGP.cream}"/>${[0,1,2,3,4].map(i=>`<line x1="${95+i*20}" y1="146" x2="${105+i*18}" y2="204" stroke="${CGP.terra}" stroke-width="3"/>`).join('')}<path d="M210 120 h110 v80 q-55 22 -110 0 z" fill="${CGP.terra}"/><ellipse cx="265" cy="120" rx="55" ry="14" fill="${CGP.cream}"/>${[0,1,2,3,4,5].map(i=>`<path d="M${214+i*18} 130 l9 18 l9 -18" fill="none" stroke="${CGP.haldi}" stroke-width="2.5"/>`).join('')}<line x1="150" y1="70" x2="240" y2="112" stroke="${CGP.cream}" stroke-width="6" stroke-linecap="round"/><line x1="320" y1="72" x2="280" y2="112" stroke="${CGP.cream}" stroke-width="6" stroke-linecap="round"/></g>`);
+  A['Flute']=frame(CGP.sal,CGP.indigo,CGP.haldi,`<g transform="rotate(-18 200 150)"><rect x="70" y="142" width="260" height="16" rx="8" fill="${CGP.mahua}"/>${[0,1,2,3,4,5].map(i=>`<circle cx="${170+i*22}" cy="150" r="4" fill="${CGP.ink}"/>`).join('')}<circle cx="110" cy="150" r="5" fill="${CGP.ink}"/><rect x="88" y="140" width="8" height="20" fill="${CGP.terra}"/><path d="M330 150 q20 10 6 34 q-4 -14 -14 -18" fill="${CGP.terra}"/></g>`+`<path d="M60 230 q20 -20 40 0 t40 0 t40 0" fill="none" stroke="${CGP.haldi}" stroke-width="3"/>`);
+  A['Classical Dance']=frame(CGP.kum,CGP.terra,CGP.haldi,sun(80,80,18,CGP.haldi)+fig(200,80,1.9,CGP.cream,'dance',CGP.haldi)+`<g fill="${CGP.haldi}">${[0,1,2,3,4].map(i=>`<circle cx="${172+i*14}" cy="248" r="3.5"/>`).join('')}</g>`);
+  A['Western Dance']=frame(CGP.indigo,CGP.kum,CGP.mahua,fig(150,90,1.6,CGP.cream,'up')+fig(255,100,1.5,CGP.mahua,'dance')+`<g stroke="${CGP.haldi}" stroke-width="3" stroke-linecap="round">${[0,1,2,3,4,5].map(i=>`<line x1="${200+Math.cos(i)*40}" y1="${60+Math.sin(i)*20}" x2="${200+Math.cos(i)*60}" y2="${60+Math.sin(i)*30}"/>`).join('')}</g>`);
+  A['Drawing & Painting']=frame(CGP.cream,'#f0d9b5',CGP.terra,`<rect x="110" y="70" width="170" height="130" fill="#fff" stroke="${CGP.ink}" stroke-width="5"/><path d="M110 200 l-20 60 M280 200 l20 60 M195 200 v60" stroke="${CGP.ink}" stroke-width="5"/>${sun(160,115,14,CGP.mahua)}<path d="M120 190 q40 -50 80 -10 t70 -20 v30 h-150z" fill="${CGP.sal}"/>${fig(235,120,.7,CGP.terra,'up')}<g transform="rotate(35 320 120)"><rect x="312" y="60" width="10" height="90" rx="4" fill="${CGP.brass}"/><path d="M312 60 q5 -22 10 0z" fill="${CGP.kum}"/></g>`);
+  A['Sculpture']=frame(CGP.clay,CGP.terra,CGP.cream,`<g fill="${CGP.terra}" stroke="${CGP.ink}" stroke-width="3"><path d="M120 230 q-30 -60 10 -110 q20 -20 40 0 q40 50 10 110z" fill="${CGP.mahua}"/><path d="M140 108 h20 v-14 h-20z"/></g><g fill="${CGP.kum}"><path d="M230 230 v-70 q0 -20 20 -20 h40 l16 -34 q10 -10 14 4 l-8 30 v20 q0 14 -10 20 v50 h-12 v-44 h-36 v44z"/><circle cx="318" cy="92" r="4" fill="${CGP.cream}"/>${[0,1,2,3].map(i=>`<path d="M${240+i*14} 170 l6 8 l6 -8" fill="none" stroke="${CGP.haldi}" stroke-width="2.5"/>`).join('')}</g>`);
+  A['Art & Craft']=frame(CGP.haldi,CGP.mahua,CGP.kum,`<g><path d="M90 220 l50 -110 l50 110z" fill="${CGP.kum}"/><path d="M200 220 l40 -90 l40 90z" fill="${CGP.sal}"/><circle cx="310" cy="150" r="40" fill="${CGP.indigo}"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return`<circle cx="${310+Math.cos(a)*26}" cy="${150+Math.sin(a)*26}" r="6" fill="${CGP.haldi}"/>`}).join('')}<circle cx="310" cy="150" r="9" fill="${CGP.cream}"/>${[0,1,2].map(i=>`<path d="M${108+i*24} 200 l8 -14 l8 14" fill="none" stroke="${CGP.cream}" stroke-width="2.5"/>`).join('')}</g>`);
+  A['Odissi']=frame(CGP.indigo,'#3a1f4f',CGP.haldi,`<g opacity=".35" fill="none" stroke="${CGP.haldi}" stroke-width="3"><circle cx="300" cy="140" r="62"/><circle cx="300" cy="140" r="14"/>${[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return`<line x1="${300+Math.cos(a)*14}" y1="${140+Math.sin(a)*14}" x2="${300+Math.cos(a)*62}" y2="${140+Math.sin(a)*62}"/>`}).join('')}</g><path d="M40 240 l20 -60 l20 60z M60 180 l0 -14" fill="${CGP.terra}" opacity=".5"/>`+`<g stroke="${CGP.cream}" stroke-width="5" stroke-linecap="round" fill="none"><circle cx="170" cy="78" r="13" fill="${CGP.cream}"/><path d="M160 66 l10 -16 l10 16" fill="${CGP.haldi}" stroke="${CGP.haldi}" stroke-width="3"/><path d="M170 92 q-10 18 4 40"/><path d="M170 100 l-30 -18 l-8 -18 M172 102 l28 10 l16 -14"/><path d="M174 132 l-34 50 l14 50 M174 132 l20 46 l-8 54"/></g><path d="M174 132 l-40 52 h80 z" fill="${CGP.kum}" stroke="${CGP.haldi}" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<line x1="${146+i*14}" y1="182" x2="${160+i*7}" y2="140" stroke="${CGP.haldi}" stroke-width="2"/>`).join('')}<g fill="${CGP.haldi}">${[0,1,2,3,4].map(i=>`<circle cx="${148+i*9}" cy="${262}" r="3"/>`).join('')}</g>`);
+  /* ---- Chhattisgarh folk forms ---- */
+  A['Pandwani']=frame(CGP.kum,CGP.ink,CGP.haldi,fig(175,85,1.7,CGP.cream,'up',CGP.mahua)+`<g transform="rotate(14 250 160)"><rect x="244" y="40" width="10" height="150" fill="${CGP.brass}"/><ellipse cx="249" cy="196" rx="20" ry="24" fill="${CGP.brass}"/>${[0,1,2].map(i=>`<path d="M${240+i*6} 40 h-12" stroke="${CGP.haldi}" stroke-width="3"/>`).join('')}</g><g fill="${CGP.haldi}"><rect x="96" y="118" width="22" height="6" rx="3"/><rect x="96" y="128" width="22" height="6" rx="3"/></g>`);
+  A['Panthi Nritya']=frame('#f6efe2','#e8dcc6',CGP.kum,fig(200,70,1.3,CGP.ink,'up','#fff')+fig(150,140,1.25,CGP.ink,'up','#fff')+fig(250,140,1.25,CGP.ink,'up','#fff')+fig(100,150,1.1,CGP.ink,'dance','#fff')+fig(300,150,1.1,CGP.ink,'dance','#fff'));
+  A['Raut Nacha']=frame(CGP.mahua,CGP.kum,CGP.cream,fig(160,95,1.6,CGP.ink,'hold',CGP.haldi)+`<line x1="110" y1="60" x2="215" y2="230" stroke="${CGP.ink}" stroke-width="6" stroke-linecap="round"/><circle cx="270" cy="175" r="34" fill="${CGP.brass}" stroke="${CGP.ink}" stroke-width="4"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return`<circle cx="${270+Math.cos(a)*20}" cy="${175+Math.sin(a)*20}" r="3.5" fill="${CGP.ink}"/>`}).join('')}<path d="M148 70 q12 -30 26 0" fill="${CGP.kum}"/>${[0,1,2,3].map(i=>`<circle cx="${140+i*13}" cy="74" r="4" fill="${['#e23','#2b8','#36c','#fc3'][i]}"/>`).join('')}`);
+  A['Karma Nritya']=frame(CGP.sal,'#173b2b',CGP.haldi,[60,125,190,255,320].map((x,i)=>fig(x,105,1.15,i%2?CGP.haldi:CGP.cream,'side',i%2?CGP.terra:CGP.kum)).join('')+`<path d="M55 150 H330" stroke="${CGP.cream}" stroke-width="4"/><g fill="${CGP.sal}" stroke="${CGP.haldi}" stroke-width="2">${[0,1,2].map(i=>`<path d="M${150+i*40} 70 q20 -40 40 0 q-20 10 -40 0z"/>`).join('')}</g>`);
+  A['Suwa Nritya']=frame(CGP.haldi,CGP.mahua,CGP.sal,`<path d="M140 210 q60 30 120 0 l-14 -40 h-92z" fill="${CGP.terra}" stroke="${CGP.ink}" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<line x1="${152+i*24}" y1="172" x2="${150+i*25}" y2="214" stroke="${CGP.haldi}" stroke-width="2"/>`).join('')}<g transform="translate(200 120)"><path d="M0 0 q-34 10 -30 48 q18 -14 30 -10 q12 -24 0 -38z" fill="${CGP.sal}"/><circle cx="4" cy="-6" r="16" fill="${CGP.sal}"/><path d="M16 -8 q14 4 6 14 q-4 -6 -10 -6z" fill="${CGP.kum}"/><circle cx="8" cy="-9" r="3" fill="${CGP.ink}"/><path d="M-26 46 l-20 40" stroke="${CGP.sal}" stroke-width="6" stroke-linecap="round"/></g>`+fig(80,110,1,CGP.kum,'up',CGP.sal)+fig(325,110,1,CGP.kum,'up',CGP.sal));
+  A['Dhokra Art']=frame(CGP.ink,'#3b2418',CGP.brass,`<g fill="none" stroke="${CGP.brass}" stroke-width="5" stroke-linecap="round"><path d="M110 225 v-70 q0 -24 24 -24 h70 l26 -42 q14 -14 22 6 l-12 40 v26 q0 18 -14 24 v40"/><path d="M134 225 v-50 M190 225 v-50"/><circle cx="246" cy="78" r="5" fill="${CGP.brass}"/>${[0,1,2,3,4].map(i=>`<path d="M${126+i*18} 150 a7 7 0 1 1 0.1 0"/>`).join('')}</g>`+fig(320,120,1.2,CGP.brass,'up'));
+  A['Godna Art']=frame(CGP.cream,'#efe0c4',CGP.indigo,`<g stroke="${CGP.indigo}" stroke-width="3" fill="none">${[0,1,2,3].map(r=>[0,1,2,3,4,5].map(c=>{const x=80+c*48,y=70+r*46;return(r+c)%2?`<path d="M${x-14} ${y} l14 -14 l14 14 l-14 14z"/><circle cx="${x}" cy="${y}" r="3" fill="${CGP.indigo}"/>`:`<path d="M${x-14} ${y+10} l14 -22 l14 22z"/><line x1="${x}" y1="${y-2}" x2="${x}" y2="${y+10}"/>`}).join('')).join('')}</g>`);
+  A['Bamboo Craft']=frame(CGP.sal,CGP.mahua,CGP.cream,`<g>${[0,1,2,3,4,5,6].map(i=>`<rect x="${90+i*32}" y="60" width="14" height="170" rx="6" fill="${CGP.haldi}" stroke="${CGP.ink}" stroke-width="2"/><line x1="${90+i*32}" y1="${100+i*6}" x2="${104+i*32}" y2="${100+i*6}" stroke="${CGP.ink}" stroke-width="2"/>`).join('')}<path d="M80 180 q120 50 240 0" fill="none" stroke="${CGP.terra}" stroke-width="10"/></g>`);
+  A['Recording Studio']=frame(CGP.ink,CGP.indigo,CGP.mahua,`<rect x="180" y="60" width="40" height="80" rx="20" fill="${CGP.brass}"/>${[0,1,2,3].map(i=>`<line x1="184" y1="${78+i*14}" x2="216" y2="${78+i*14}" stroke="${CGP.ink}" stroke-width="2"/>`).join('')}<path d="M160 110 q0 50 40 50 q40 0 40 -50" fill="none" stroke="${CGP.cream}" stroke-width="6"/><line x1="200" y1="160" x2="200" y2="210" stroke="${CGP.cream}" stroke-width="6"/><line x1="170" y1="212" x2="230" y2="212" stroke="${CGP.cream}" stroke-width="6"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${60+i*11}" y="${150-((i*37)%60)}" width="7" height="${20+((i*37)%60)}" rx="3" fill="${CGP.mahua}"/><rect x="${255+i*11}" y="${150-((i*53)%60)}" width="7" height="${20+((i*53)%60)}" rx="3" fill="${CGP.terra}"/>`).join('')}`);
+  A['Summer Camp']=frame(CGP.haldi,CGP.terra,CGP.cream,sun(320,80,30,CGP.cream)+fig(120,110,1.2,CGP.kum,'up',CGP.sal)+fig(200,120,1.1,CGP.indigo,'dance',CGP.haldi)+fig(280,125,1,CGP.sal,'up',CGP.kum));
+  A['Stage']=frame(CGP.kum,CGP.ink,CGP.haldi,`<path d="M0 60 q100 40 200 0 q100 40 200 0 v-60 h-400z" fill="${CGP.terra}"/><rect x="40" y="220" width="320" height="16" fill="${CGP.brass}"/>`+fig(150,120,1.2,CGP.cream,'dance',CGP.haldi)+fig(250,120,1.2,CGP.cream,'up',CGP.mahua));
+  return A})();
+const FOLK=[
+ {n:'Pandwani',h:'पंडवानी',d:'Mahabharata katha sung with tamura and kartal — the voice of Chhattisgarh.',cg:'गाथा गायन'},
+ {n:'Panthi Nritya',h:'पंथी नृत्य',d:'Energetic Satnami devotional dance with human pyramids, in white attire.',cg:'भक्ति नाच'},
+ {n:'Raut Nacha',h:'राउत नाचा',d:'Yadav community dance with lathi, shield and dohas around Dev-uthni Ekadashi.',cg:'लाठी-ढाल नाचा'},
+ {n:'Karma Nritya',h:'करमा नृत्य',d:'Tribal group dance around the Karma tree, celebrating harvest and nature.',cg:'करमा तिहार'},
+ {n:'Suwa Nritya',h:'सुवा नृत्य',d:'Women\'s dance around a parrot in a basket, sung during the Diwali season.',cg:'सुवा गीत'},
+ {n:'Dhokra Art',h:'ढोकरा शिल्प',d:'Bastar bell-metal casting — the famous horses, elephants and figures.',cg:'बस्तर कला'},
+ {n:'Godna Art',h:'गोदना कला',d:'Traditional tattoo motifs now painted on fabric and paper.',cg:'गोदना चित्र'},
+ {n:'Bamboo Craft',h:'बांस शिल्प',d:'Baskets, lamps and decor woven by artisans of Bastar and Sarguja.',cg:'बांस के काम'}];
+const artURI=n=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ART[n]||ART['Art & Craft']);
+const GODNA_STRIP=c=>`url('data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="26" height="22"><path d="M2 4 l9 11 l9 -11" fill="none" stroke="${c}" stroke-width="2.2"/><circle cx="11" cy="19" r="2" fill="${c}"/></svg>`)}')`;
+
+document.documentElement.style.setProperty('--gd',GODNA_STRIP('#f2c14e'));
+/* Kala Kendra — Student & Teacher app. Reads and writes the same data as Kala Kendra OS (same website / domain). */
+const K='kalakendra_os_v2';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const ym=d=>(d||today()).slice(0,7);const nowTime=()=>new Date().toTimeString().slice(0,5);
+const inr=n=>'₹'+Math.round(Number(n||0)).toLocaleString('en-IN');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=(a,f)=>a.reduce((s,x)=>s+Number(f?f(x):x||0),0);const pct=(a,b)=>b?Math.round(a/b*100):0;
+const monthName=m=>new Date(m+'-01').toLocaleString(LANG==='hi'?'hi-IN':'en-IN',{month:'long',year:'numeric'});
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('s');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('s'),2200)}
+let db=null;function load(){try{db=JSON.parse(localStorage.getItem(K))}catch(e){}}function save(){try{localStorage.setItem(K,JSON.stringify(db))}catch(e){}}
+load();
+let LANG='en';try{LANG=localStorage.getItem('kk_lang')||'en'}catch(e){}
+const T={en:{},hi:{'Home':'होम','Classes':'कक्षा','Attendance':'उपस्थिति','Fees':'शुल्क','Results':'परिणाम','Me':'मैं','Mark':'हाज़िरी','Assess':'मूल्यांकन','Punch':'पंच','KPI':'KPI','Student':'विद्यार्थी','Teacher':'शिक्षक','Sign in':'साइन इन','Sign out':'साइन आउट','Admission no.':'प्रवेश क्रमांक','Registered mobile':'पंजीकृत मोबाइल','Name':'नाम','PIN':'पिन','Balance':'बकाया','This month':'इस माह','Timetable':'समय-सारिणी','Upcoming events':'आगामी कार्यक्रम','Payment history':'भुगतान इतिहास','Due':'देय','Paid':'जमा','My performance':'मेरा प्रदर्शन','Rank':'रैंक','ID card':'पहचान पत्र','Today\'s classes':'आज की कक्षाएँ','Save attendance':'हाज़िरी सेव करें','Punch IN':'पंच इन','Punch OUT':'पंच आउट','Present':'उपस्थित','Exam results':'परीक्षा परिणाम','Clear':'चुकता','Learners':'विद्यार्थी','Save':'सेव करें','Hello':'नमस्ते','No data yet':'अभी डेटा नहीं'}};
+const t=s=>T[LANG][s]||s;
+function lang(l){LANG=l||(LANG==='hi'?'en':'hi');try{localStorage.setItem('kk_lang',LANG)}catch(e){}render()}
+let user=null;try{user=JSON.parse(sessionStorage.getItem('kk_app_user'))}catch(e){}
+let tab='home';
+
+/* ---------- shared logic (same rules as the OS) ---------- */
+const byId=(c,id)=>db[c].find(x=>x.id===id);const batchOf=id=>byId('batches',id);const stuOf=id=>byId('students',id);const staffOf=id=>byId('staff',id);
+const balanceOf=sid=>sum(db.charges.filter(c=>c.student===sid),c=>c.amount)-sum(db.payments.filter(p=>p.student===sid),p=>p.amount);
+function attOf(sid,month){const s=stuOf(sid);let n=0,p=0;Object.entries(db.attendance).forEach(([k,rec])=>{const[b,d]=k.split('|');if(b===s.batch&&(!month||d.startsWith(month))){n++;if(rec[sid])p++}});return n?pct(p,n):null}
+function scoreOf(sid,month){const a=db.assess.find(x=>x.student===sid&&x.month===month);const att=attOf(sid,month);const ex=db.exams.filter(e=>e.student===sid&&e.grade).sort((a,b)=>b.year.localeCompare(a.year))[0];
+  const parts=[];if(a)parts.push([(Number(a.skill)+Number(a.practice)+Number(a.discipline))/30*100,50]);if(att!==null)parts.push([att,30]);if(ex)parts.push([(Number(ex.theory)+Number(ex.practical))/ex.maxm*100,10]);if(a)parts.push([a.stage==='Yes'?100:0,10]);
+  if(!parts.length)return null;return Math.round(sum(parts,p=>p[0]*p[1])/sum(parts,p=>p[1]))}
+function haversine(a,b,c,d){const R=6371e3,r=x=>x*Math.PI/180;const x=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+const dayIdx={Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:0};const runsToday=b=>String(b.days).split('/').some(d=>dayIdx[d.trim()]===new Date().getDay());
+
+/* ---------- LOGIN ---------- */
+let mode='s';
+function loginView(){return`<div class="login"><div class="bx"><div style="display:flex;justify-content:space-between;align-items:center"><h1>कला केंद्र</h1><span class="lsw2"><button class="${LANG==='en'?'on':''}" onclick="lang('en')">EN</button><button class="${LANG==='hi'?'on':''}" onclick="lang('hi')">हिंदी</button></span></div><p style="color:var(--muted)">Kala Kendra Raipur · Student & Teacher App</p><p style="font-family:'Tiro Devanagari Hindi',serif;color:var(--deep);font-size:17px;margin-top:4px">जय जोहार! हमर कला, हमर पहिचान।</p>
+ ${!db?`<div class="note" style="margin-top:14px">Loading demo data… if this stays, <a href="os.html" style="color:#7a1f1f;font-weight:700">open Kala Kendra OS once</a> (Admin PIN 1234).</div>`:''}
+ <div class="seg"><button class="${mode==='s'?'on':''}" onclick="mode='s';render()">🎓 ${t('Student')}</button><button class="${mode==='t'?'on':''}" onclick="mode='t';render()">👩‍🏫 ${t('Teacher')}</button></div>
+ ${mode==='s'?`<label>${t('Admission no.')}<input id="a1" placeholder="KK/2026/0001" autocomplete="username"></label><label>${t('Registered mobile')}<input id="a2" type="tel" inputmode="numeric" placeholder="10-digit mobile"></label>`
+  :`<label>${t('Name')}<select id="a1">${(db?.users||[]).filter(u=>u.role==='Teacher'||u.staff).map(u=>`<option value="${u.id}">${esc(u.name)}</option>`).join('')}</select></label><label>${t('PIN')}<input id="a2" type="password" inputmode="numeric"></label>`}
+ <button class="btn" style="margin-top:16px" onclick="doLogin()">${t('Sign in')}</button>
+ <p style="font-size:12px;color:var(--muted);margin-top:12px">${mode==='s'?'Use the admission number and the learner or guardian mobile given in the admission form.':'Use the PIN given by the office.'}</p></div></div>`}
+function doLogin(){if(!db)return toast('Open Kala Kendra OS first');const a=$('#a1').value.trim(),b=$('#a2').value.trim();
+  const an=a.toUpperCase().replace(/\s/g,''),mob=b.replace(/\D/g,'').slice(-10);
+  if(mode==='s'){const s=db.students.find(x=>{const k=String(x.admNo||'').toUpperCase();return (k===an||(an.length>=3&&k.endsWith('/'+an.padStart(4,'0'))))&&[x.phone,x.gphone].some(p=>String(p).replace(/\D/g,'').slice(-10)===mob)});if(!s)return toast('Admission no. or mobile does not match');user={type:'s',id:s.id}}
+  else{const u=db.users.find(x=>x.id===a&&String(x.pin)===b);if(!u)return toast('Wrong PIN');user={type:'t',id:u.staff,uid:u.id}}
+  try{sessionStorage.setItem('kk_app_user',JSON.stringify(user))}catch(e){}tab='home';render()}
+function logout(){user=null;try{sessionStorage.removeItem('kk_app_user')}catch(e){}render()}
+
+/* ---------- STUDENT ---------- */
+const STABS=[['home','🏠','Home'],['att','✅','Attendance'],['fees','💰','Fees'],['res','🏆','Results'],['me','🪪','Me']];
+function sView(){const s=stuOf(user.id);if(!s)return logout();const b=batchOf(s.batch),tch=staffOf(b?.teacher),bal=balanceOf(s.id),att=attOf(s.id,ym()),sc=scoreOf(s.id,ym())??scoreOf(s.id,ym(new Date(Date.now()-28*864e5).toISOString()));
+  if(tab==='att'){const days=Object.entries(db.attendance).filter(([k])=>k.startsWith(s.batch+'|')).map(([k,r])=>({d:k.split('|')[1],p:!!r[s.id]})).sort((a,b)=>b.d.localeCompare(a.d));
+    return`<div class="card" style="text-align:center"><h3>${t('This month')}</h3><div class="ring" style="background:conic-gradient(var(--teal) ${(att||0)*3.6}deg,var(--cream) 0)"><div>${att??'—'}%</div></div><small style="color:var(--muted)">${monthName(ym())}</small></div>
+    <div class="card"><h3>Recent classes</h3><div class="days">${days.slice(0,28).reverse().map(d=>`<span class="${d.p?'p':'a'}" title="${d.d}">${d.d.slice(8)}</span>`).join('')||`<div class="empty" style="grid-column:1/-1">${t('No data yet')}</div>`}</div><p style="font-size:12px;color:var(--muted);margin-top:8px">🟩 ${t('Present')} · 🟥 absent</p></div>`}
+  if(tab==='fees'){const rows=[...db.charges.filter(c=>c.student===s.id).map(c=>({d:c.date,x:c.head,a:c.amount,k:'d'})),...db.payments.filter(p=>p.student===s.id).map(p=>({d:p.date,x:'Payment · '+p.receipt+' · '+p.mode,a:p.amount,k:'p'}))].sort((a,b)=>b.d.localeCompare(a.d));
+    return`<div class="card" style="text-align:center;background:${bal>0?'#fff5f3':'#f1faf5'}"><span style="font-size:12px;font-weight:700;color:var(--muted)">${t('Balance').toUpperCase()}</span><div style="font-family:'Yatra One';font-size:40px;color:${bal>0?'var(--bad)':'var(--ok)'}">${bal>0?inr(bal):t('Clear')+' ✓'}</div><small style="color:var(--muted)">${esc(s.plan)} plan · due by ${db.settings.dueDay}th</small>${bal>0?`<p style="font-size:13px;margin-top:10px">Pay at the Kala Kendra office or call ${esc(db.settings.phone)} for UPI details.</p>`:''}</div>
+    <div class="card"><h3>${t('Payment history')}</h3>${rows.map(r=>`<div class="it"><span>${esc(r.x)}<br><small>${r.d}</small></span><b style="color:${r.k==='p'?'var(--ok)':'var(--ink)'}">${r.k==='p'?'−':''}${inr(r.a)}</b></div>`).join('')||`<div class="empty">${t('No data yet')}</div>`}</div>`}
+  if(tab==='res'){const ex=db.exams.filter(e=>e.student===s.id);const ms=[...new Set(db.assess.filter(a=>a.student===s.id).map(a=>a.month))].sort().reverse().slice(0,6);
+    const peers=db.students.filter(x=>x.status==='Active'&&x.batch===s.batch).map(x=>({id:x.id,sc:scoreOf(x.id,ms[0]||ym())})).filter(x=>x.sc!==null).sort((a,b)=>b.sc-a.sc);const rk=peers.findIndex(x=>x.id===s.id)+1;
+    return`<div class="card"><h3>${t('My performance')} ${rk?`<span class="pill ${rk===1?'ok':''}">${rk===1?'🥇 ':''}${t('Rank')} ${rk}/${peers.length}</span>`:''}</h3>${ms.map(m=>{const v=scoreOf(s.id,m);const a=db.assess.find(x=>x.student===s.id&&x.month===m);return`<div class="sc"><small style="width:110px">${monthName(m)}</small><div class="b"><i style="width:${v||0}%"></i></div><b>${v??'—'}</b></div>${a?.remark?`<small style="color:var(--muted);display:block;margin:-4px 0 6px 120px">“${esc(a.remark)}”</small>`:''}`}).join('')||`<div class="empty">${t('No data yet')}</div>`}</div>
+    <div class="card"><h3>${t('Exam results')}</h3>${ex.map(e=>{const u=byId('universities',e.univ);return`<div class="it"><span><b>${esc(e.level)}</b> · ${esc(e.subject)}<br><small>${esc(u?.short||u?.name)} · ${esc(e.session)} ${esc(e.year)} ${e.roll?'· Roll '+esc(e.roll):''}</small></span>${e.grade?`<span class="pill ${e.grade==='Fail'?'bad':'ok'}">${esc(e.grade)}<br>${Number(e.theory)+Number(e.practical)}/${e.maxm}</span>`:`<span class="pill warn">${esc(e.status)}</span>`}</div>`}).join('')||`<div class="empty">${t('No data yet')}</div>`}</div>`}
+  if(tab==='me'){const ini=s.name.split(' ').map(x=>x[0]).join('').slice(0,2);return`<div class="idc"><div class="hd"><b>कला केंद्र रायपुर</b><small style="letter-spacing:.15em;font-size:10px">KALA KENDRA RAIPUR</small></div><div class="ph" style="${s.photo?`background-image:url('${s.photo}')`:''}">${s.photo?'':ini}</div><h2 style="margin:10px 0 2px">${esc(s.name)}</h2><p style="color:var(--saffron);font-weight:700;margin-bottom:8px">${esc(b?.course||'')}</p>
+    <div class="rw"><span>Adm. no</span><b>${esc(s.admNo)}</b></div><div class="rw"><span>Batch</span><b>${esc(b?.days||'')}</b></div><div class="rw"><span>Blood</span><b>${esc(s.blood||'—')}</b></div><div class="rw"><span>Guardian</span><b>${esc(s.gphone||'')}</b></div><div style="background:var(--deep);color:#fff;font-size:11px;padding:8px;margin-top:10px">Nalanda Parisar, GE Road · ☎ ${esc(db.settings.phone)}</div></div>
+    <div class="card" style="margin-top:14px"><div class="it"><span>Guardian</span><b>${esc(s.guardian||'')}</b></div><div class="it"><span>Joined</span><b>${esc(s.joined)}</b></div><div class="it"><span>Uniform</span><b>${esc(db.uniforms.filter(u=>u.student===s.id).map(u=>u.item+' ('+u.size+')').join(', ')||'—')}</b></div></div><button class="btn g" onclick="logout()">${t('Sign out')}</button>`}
+  const ev=db.events.filter(e=>e.date>=today()&&e.public!=='No').sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
+  return`<div class="g2"><div class="st"><span>${t('Attendance')}</span><b>${att??'—'}%</b></div><div class="st"><span>${t('Balance')}</span><b style="color:${bal>0?'var(--bad)':'var(--ok)'}">${bal>0?inr(bal):'✓'}</b></div></div><div style="height:12px"></div>
+  <div class="card"><div class="cimg" style="background-image:url('${((db.courses||[]).find(c=>c.name===b?.course)||{}).photo||artURI(b?.course)}')"></div><h3>${t('Timetable')} ${b&&runsToday(b)?'<span class="pill ok">Class today</span>':''}</h3><div class="it"><span><b>${esc(b?.course||'')}</b><br><small>${esc(tch?.name||'')} · ${esc(b?.room||'')}</small></span><span style="text-align:right">${esc(b?.days||'')}<br><small>${esc(b?.time||'')}</small></span></div></div>
+  ${sc!==null&&sc!==undefined?`<div class="card"><h3>${t('My performance')}</h3><div class="sc"><div class="b"><i style="width:${sc}%"></i></div><b>${sc}/100</b></div></div>`:''}
+  <div class="card"><h3>${t('Upcoming events')}</h3>${ev.map(e=>`<div class="it"><span>${esc(e.title)}<br><small>${esc(e.venue||'')}</small></span><small>${new Date(e.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'})} · ${esc(e.time||'')}</small></div>`).join('')||`<div class="empty">${t('No data yet')}</div>`}</div>
+  ${(db.blogs||[]).filter(x=>x.status==='Published').slice(0,2).map(x=>`<div class="card"><h3>${esc(x.cover)} ${esc(x.title)}</h3><p style="font-size:13.5px;color:var(--muted)">${esc((x.body||'').slice(0,140))}…</p></div>`).join('')}`}
+
+/* ---------- TEACHER ---------- */
+const TTABS=[['home','🏠','Home'],['mark','✅','Mark'],['assess','📝','Assess'],['punch','📍','Punch'],['kpi','📈','KPI']];
+let tb={b:'',d:today(),m:ym()};
+function tView(){const me=staffOf(user.id);if(!me)return`<div class="card"><div class="empty">This login is not linked to a staff profile. Ask the office to link it in OS → Roles & Access.</div><button class="btn g" onclick="logout()">${t('Sign out')}</button></div>`;
+  const bs=db.batches.filter(b=>b.teacher===me.id);if(!tb.b||!bs.find(b=>b.id===tb.b))tb.b=bs[0]?.id;const sel=`<select onchange="tb.b=this.value;render()">${bs.map(b=>`<option value="${b.id}" ${b.id===tb.b?'selected':''}>${esc(b.course)} · ${esc(b.days)} ${esc(b.time)}</option>`).join('')}</select>`;
+  const L=db.students.filter(s=>s.batch===tb.b&&s.status==='Active');
+  if(tab==='mark'){const key=tb.b+'|'+tb.d,rec=db.attendance[key]||{};return`<div class="card">${sel}<input type="date" value="${tb.d}" onchange="tb.d=this.value;render()"></div>
+    <div class="att">${L.map(s=>`<label>${esc(s.name)}<input type="checkbox" data-s="${s.id}" ${rec[s.id]?'checked':''}></label>`).join('')||`<div class="empty">${t('No data yet')}</div>`}</div>
+    <div class="g2" style="margin-top:8px"><button class="btn g" onclick="$$('[data-s]').forEach(c=>c.checked=true)">All present</button><button class="btn t" onclick="saveAtt()">${t('Save attendance')}</button></div>`}
+  if(tab==='assess'){return`<div class="card">${sel}<input type="month" value="${tb.m}" onchange="tb.m=this.value;render()"><p style="font-size:12px;color:var(--muted);margin-top:8px">Score 0–10 for Skill · Practice · Discipline. Tick ⭐ if the learner performed on stage this month.</p></div>
+    ${L.map(s=>{const a=db.assess.find(x=>x.student===s.id&&x.month===tb.m)||{};return`<div class="card" data-a="${s.id}"><h3>${esc(s.name)} <label style="margin:0">⭐ <input type="checkbox" data-k="stage" ${a.stage==='Yes'?'checked':''} style="width:auto;margin:0"></label></h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${['skill','practice','discipline'].map(k=>`<input type="number" min="0" max="10" placeholder="${k}" data-k="${k}" value="${a[k]??''}" style="margin:0">`).join('')}</div><input placeholder="Remark" data-k="remark" value="${esc(a.remark||'')}"></div>`}).join('')}<button class="btn t" onclick="saveAssess()">${t('Save')}</button>`}
+  if(tab==='punch'){const p=db.punches.find(x=>x.staff===me.id&&x.date===today());const S=db.settings;return`<div class="card" style="text-align:center"><p style="color:var(--muted)">${new Date().toLocaleDateString(LANG==='hi'?'hi-IN':'en-IN',{weekday:'long',day:'numeric',month:'long'})}</p><div style="font-family:'Yatra One';font-size:46px;color:var(--deep)">${nowTime()}</div><p>${p?`In <b>${p.in}</b>${p.out?` · Out <b>${p.out}</b>`:''}`:'—'}</p>
+    ${p&&p.out?'<span class="pill ok">Day complete ✓</span>':`<button class="big" style="background:${p?'var(--deep)':'var(--teal)'}" onclick="punch()">${p?t('Punch OUT'):t('Punch IN')}</button>`}<p id="gm" style="font-size:13px;color:var(--muted)">Allowed within ${S.radius} m of Kala Kendra · office time ${S.officeStart}</p></div>
+    <div class="card"><h3>This month</h3>${db.punches.filter(x=>x.staff===me.id&&x.date.startsWith(ym())).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,10).map(x=>`<div class="it"><span>${x.date}</span><span>${x.in} – ${x.out||'…'} <small>${x.method}</small></span></div>`).join('')||`<div class="empty">${t('No data yet')}</div>`}</div>`}
+  if(tab==='kpi'){const m=ym();const att=L.length?Math.round(sum(db.students.filter(s=>bs.some(b=>b.id===s.batch)&&s.status==='Active').map(s=>attOf(s.id,m)??0))/Math.max(1,db.students.filter(s=>bs.some(b=>b.id===s.batch)&&s.status==='Active').length)):null;
+    const P=db.punches.filter(x=>x.staff===me.id&&x.date.startsWith(m));const[h,mi]=db.settings.officeStart.split(':').map(Number);const ontime=P.filter(x=>{const[a,b]=x.in.split(':').map(Number);return a*60+b<=h*60+mi+Number(db.settings.grace||0)}).length;
+    const top=db.students.filter(s=>bs.some(b=>b.id===s.batch)&&s.status==='Active').map(s=>({s,v:scoreOf(s.id,m)??scoreOf(s.id,ym(new Date(Date.now()-28*864e5).toISOString()))})).filter(x=>x.v!==null).sort((a,b)=>b.v-a.v).slice(0,5);
+    return`<div class="g2"><div class="st"><span>Learners</span><b>${db.students.filter(s=>bs.some(b=>b.id===s.batch)&&s.status==='Active').length}</b></div><div class="st"><span>Class attendance</span><b>${att??'—'}%</b></div><div class="st"><span>Days punched</span><b>${P.length}</b></div><div class="st"><span>On time</span><b>${pct(ontime,P.length)}%</b></div></div><div style="height:12px"></div>
+    <div class="card"><h3>Top learners</h3>${top.map((x,i)=>`<div class="it"><span>${i===0?'🥇':i+1+'.'} ${esc(x.s.name)}</span><b>${x.v}</b></div>`).join('')||`<div class="empty">${t('No data yet')}</div>`}</div>`}
+  return`<div class="card"><h3>${t("Today's classes")}</h3>${bs.filter(runsToday).map(b=>`<div class="it"><span><b>${esc(b.course)}</b><br><small>${esc(b.room||'')} · ${db.students.filter(s=>s.batch===b.id&&s.status==='Active').length} learners</small></span><span>${esc(b.time)}</span></div>`).join('')||'<div class="empty">No class today</div>'}</div>
+  <div class="card"><h3>All my batches</h3>${bs.map(b=>`<div class="it"><span><img src="${artURI(b.course)}" style="width:44px;height:34px;border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:8px">${esc(b.course)}<br><small>${esc(b.days)} · ${esc(b.time)}</small></span><button class="btn" style="width:auto;padding:7px 14px" onclick="tb.b='${b.id}';tab='mark';render()">${t('Mark')}</button></div>`).join('')}</div>
+  <div class="card"><h3>${t('Upcoming events')}</h3>${db.events.filter(e=>e.date>=today()).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4).map(e=>`<div class="it"><span>${esc(e.title)}</span><small>${e.date}</small></div>`).join('')||`<div class="empty">${t('No data yet')}</div>`}</div><button class="btn g" onclick="logout()">${t('Sign out')}</button>`}
+function saveAtt(){const k=tb.b+'|'+tb.d;db.attendance[k]={};$$('[data-s]').forEach(c=>db.attendance[k][c.dataset.s]=c.checked);save();toast('✓ Attendance saved')}
+function saveAssess(){$$('[data-a]').forEach(card=>{const sid=card.dataset.a;let a=db.assess.find(x=>x.student===sid&&x.month===tb.m);if(!a){a={id:uid(),student:sid,month:tb.m};db.assess.push(a)}card.querySelectorAll('[data-k]').forEach(i=>{const k=i.dataset.k;a[k]=k==='stage'?(i.checked?'Yes':'No'):k==='remark'?i.value:Number(i.value||0)})});save();toast('✓ Assessment saved')}
+function punch(){const S=db.settings,gm=$('#gm');if(!navigator.geolocation)return gm.textContent='Location not available';gm.textContent='Checking location…';
+  navigator.geolocation.getCurrentPosition(pos=>{const d=haversine(pos.coords.latitude,pos.coords.longitude,S.lat,S.lng);if(d>S.radius){gm.innerHTML=`<span style="color:var(--bad)">❌ You are ${Math.round(d)} m away — punch only within ${S.radius} m.</span>`;return}
+    let p=db.punches.find(x=>x.staff===user.id&&x.date===today());if(!p)db.punches.push({id:uid(),staff:user.id,date:today(),in:nowTime(),out:'',inDist:d,method:'App'});else{p.out=nowTime();p.outDist=d}save();toast('✓ Done');render()},
+    e=>gm.innerHTML=`<span style="color:var(--bad)">Allow location access (${esc(e.message)})</span>`,{enableHighAccuracy:true,timeout:15000})}
+
+/* ---------- RENDER ---------- */
+function render(){load();const r=$('#root');if(!user||!db){r.innerHTML=loginView();return}
+  const isS=user.type==='s',p=isS?stuOf(user.id):staffOf(user.id),tabs=isS?STABS:TTABS;
+  r.innerHTML=`<div class="phone"><header><div class="r"><div><p class="hi" style="font-family:'Tiro Devanagari Hindi',serif;font-size:15px">जय जोहार 🙏</p><h1>${esc((p?.name||'').split(' ')[0])}</h1><p>${isS?esc(batchOf(p?.batch)?.course||''):esc(p?.role||'')} · Kala Kendra Raipur</p></div><span class="lsw2"><button class="${LANG==='en'?'on':''}" onclick="lang('en')">EN</button><button class="${LANG==='hi'?'on':''}" onclick="lang('hi')">हिंदी</button></span></div></header>
+  <main>${isS?sView():tView()}</main><nav class="tb">${tabs.map(([k,i,l])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';render();scrollTo(0,0)"><i>${i}</i>${t(l)}</button>`).join('')}</nav></div>`}
+/* install as app (Add to Home Screen) */
+try{const m={name:'Kala Kendra Raipur',short_name:'Kala Kendra',start_url:location.href,display:'standalone',background_color:'#fbf5ea',theme_color:'#7a1f1f',icons:[{src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#e2692c"/><text x="256" y="350" font-size="300" text-anchor="middle" fill="#fff" font-family="serif">क</text></svg>'),sizes:'512x512',type:'image/svg+xml'}]};
+  const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l)}catch(e){}
+/* first visit on a new device: load the demo data from Kala Kendra OS (same website) */
+function bootData(){if(db)return render();render();const f=document.createElement('iframe');f.style.display='none';f.src='os.html';f.onload=()=>{setTimeout(()=>{load();f.remove();render();if(db)toast('Demo data loaded ✓')},400)};document.body.appendChild(f)}
+bootData();
+</script>
+</body>
+</html>
