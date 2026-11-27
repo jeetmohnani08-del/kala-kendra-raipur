@@ -292,12 +292,15 @@ function load(){
   try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
   if(!db)db=seed();
   COLLS.forEach(c=>db[c]=db[c]||[]);db.attendance=db.attendance||{};db.tkpi=db.tkpi||{};db.roles=db.roles||defaultRoles();
-  ensureTech();importWebsite();save();
+  fixBlogDates();ensureTech();importWebsite();save();
 }
+const BLOG_FIX={'Why every child should learn one art form':'2026-06-15','Inside the Kala Kendra recording studio':'2026-07-20'};
+function fixBlogDates(){(db.blogs||[]).forEach(b=>{if(BLOG_FIX[b.title])b.date=BLOG_FIX[b.title]})}
+const byDateDesc=(a,b)=>String(b.date||'').localeCompare(String(a.date||''));
 function save(){try{localStorage.setItem(K,JSON.stringify(db))}catch(e){toast('⚠️ Storage full — download a backup and remove photos')}
   // share public data with the website (same domain)
   try{localStorage.setItem('kk_public',JSON.stringify({
-    blogs:db.blogs.filter(b=>b.status==='Published').sort((a,b)=>b.date.localeCompare(a.date)).map(b=>({title:b.title,cat:b.cat,date:b.date,cover:b.cover,art:b.art||'',body:b.body,source:b.source||'',source2:b.source2||''})),
+    blogs:db.blogs.filter(b=>b.status==='Published').sort(byDateDesc).map(b=>({title:b.title,cat:b.cat,date:b.date,cover:b.cover,art:b.art||'',body:b.body,source:b.source||'',source2:b.source2||''})),
     fees:db.courses.map(c=>({name:c.name,cat:c.cat,photo:c.photo||'',admission:c.admission,monthly:c.monthly,quarterly:c.quarterly,annual:c.annual})),
     achievers:db.achievers.filter(a=>a.show!=='No').map(a=>({name:a.name,seg:a.seg,title:a.title,org:a.org,place:a.place,year:a.year,course:a.course,photo:a.photo||''})),
     events:db.events.filter(e=>e.date>=today()&&e.public!=='No').sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6)}))}catch(e){}}
@@ -517,8 +520,8 @@ function seed(){
     {id:uid(),platform:'Google',kind:'Review',from:'Sunita A.',text:'⭐⭐⭐⭐⭐ Beautiful centre, my son loves the tabla class.',time:addDays(-2)+' 12:00',status:'Replied',reply:'Thank you so much! 🙏'},
     {id:uid(),platform:'YouTube',kind:'Comment',from:'@cgfolkbeats',text:'Please upload full Pandwani performance',time:addDays(-2)+' 20:30',status:'Unread',reply:''},
     {id:uid(),platform:'WhatsApp',kind:'Message',from:'9876533333',text:'Summer camp 2027 registration kab se start hoga?',time:addDays(-3)+' 11:15',status:'Unread',reply:''}];
-  d.blogs=[...KK_NEWS.map(n=>({...n,id:uid()})),{id:uid(),title:'Why every child should learn one art form',cat:'Blog',author:'Kala Kendra Team',date:addDays(-10),status:'Published',cover:'🎨',art:'Drawing & Painting',tags:'parenting, arts',body:'Learning music, dance or painting builds focus, confidence and discipline. At Kala Kendra Raipur, children from 6 years onwards train with experienced gurus in 12 art forms.\n\nRegular practice improves memory and patience, and performing on stage builds confidence that stays for life.'},
-    {id:uid(),title:'Inside the Kala Kendra recording studio',cat:'Article',author:'Studio Team',date:addDays(-4),status:'Published',cover:'🎙️',art:'Keyboard',tags:'studio, recording',body:'Our recording studio at Nalanda Parisar is open for singers, musicians, podcasters and content creators. From vocals to voice-overs, book a slot and record in a professionally treated room.'}];
+  d.blogs=[...KK_NEWS.map(n=>({...n,id:uid()})),{id:uid(),title:'Why every child should learn one art form',cat:'Blog',author:'Kala Kendra Team',date:'2026-06-15',status:'Published',cover:'🎨',art:'Drawing & Painting',tags:'parenting, arts',body:'Learning music, dance or painting builds focus, confidence and discipline. At Kala Kendra Raipur, children from 6 years onwards train with experienced gurus in 12 art forms.\n\nRegular practice improves memory and patience, and performing on stage builds confidence that stays for life.'},
+    {id:uid(),title:'Inside the Kala Kendra recording studio',cat:'Article',author:'Studio Team',date:'2026-07-20',status:'Published',cover:'🎙️',art:'Keyboard',tags:'studio, recording',body:'Our recording studio at Nalanda Parisar is open for singers, musicians, podcasters and content creators. From vocals to voice-overs, book a slot and record in a professionally treated room.'}];
   d.instruments=[
     {id:uid(),name:'Tabla set',cat:'Percussion',maker:'(brand / local maker)',model:'',serial:'TB-01..06',qty:6,cost:6500,purchase:'2024-03-01',location:'Music Room 2',condition:'Good',assigned:''},
     {id:uid(),name:'Harmonium (scale-changer)',cat:'Keys',maker:'(brand)',model:'',serial:'HM-01..04',qty:4,cost:18000,purchase:'2024-03-01',location:'Music Room 1',condition:'Good',assigned:''},

@@ -204,7 +204,7 @@ function sView(){const s=stuOf(user.id);if(!s)return logout();const b=batchOf(s.
   <div class="card"><div class="cimg" style="background-image:url('${((db.courses||[]).find(c=>c.name===b?.course)||{}).photo||artURI(b?.course)}')"></div><h3>${t('Timetable')} ${b&&runsToday(b)?'<span class="pill ok">Class today</span>':''}</h3><div class="it"><span><b>${esc(b?.course||'')}</b><br><small>${esc(tch?.name||'')} · ${esc(b?.room||'')}</small></span><span style="text-align:right">${esc(b?.days||'')}<br><small>${esc(b?.time||'')}</small></span></div></div>
   ${sc!==null&&sc!==undefined?`<div class="card"><h3>${t('My performance')}</h3><div class="sc"><div class="b"><i style="width:${sc}%"></i></div><b>${sc}/100</b></div></div>`:''}
   <div class="card"><h3>${t('Upcoming events')}</h3>${ev.map(e=>`<div class="it"><span>${esc(e.title)}<br><small>${esc(e.venue||'')}</small></span><small>${new Date(e.date).toLocaleDateString('en-IN',{day:'numeric',month:'short'})} · ${esc(e.time||'')}</small></div>`).join('')||`<div class="empty">${t('No data yet')}</div>`}</div>
-  ${(db.blogs||[]).filter(x=>x.status==='Published').slice(0,2).map(x=>`<div class="card"><h3>${esc(x.cover)} ${esc(x.title)}</h3><p style="font-size:13.5px;color:var(--muted)">${esc((x.body||'').slice(0,140))}…</p></div>`).join('')}`}
+  ${(db.blogs||[]).filter(x=>x.status==='Published').sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,2).map(x=>`<div class="card"><h3>${esc(x.cover)} ${esc(x.title)}</h3><p style="font-size:13.5px;color:var(--muted)">${esc((x.body||'').slice(0,140))}…</p></div>`).join('')}`}
 
 /* ---------- TEACHER ---------- */
 const TTABS=[['home','🏠','Home'],['mark','✅','Mark'],['assess','📝','Assess'],['punch','📍','Punch'],['kpi','📈','KPI']];
