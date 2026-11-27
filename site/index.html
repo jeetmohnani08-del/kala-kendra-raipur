@@ -201,6 +201,20 @@ label{font-size:12.5px}input,select,textarea{padding:10px 12px!important}
 #adm{grid-template-columns:repeat(4,1fr);column-gap:12px;row-gap:8px}#adm .row{display:contents}#adm>div:has(textarea){grid-column:span 2}#adm textarea{height:42px}#adm>label{grid-column:span 2;align-self:center}#adm>button{grid-column:span 2}#adm>.ok{grid-column:1/-1}#adm input,#adm select,#adm textarea{padding:8px 10px!important;margin-top:3px}#adm label{font-size:12px}
 @media(max-width:960px){#adm{grid-template-columns:1fr}#adm>div{grid-column:auto!important}}
 
+
+.jy{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:34px;padding-top:34px}
+.jl{position:absolute;left:0;right:0;top:8px;height:3px;background:rgba(255,255,255,.12);border-radius:3px}.jl i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--saffron),var(--gold));border-radius:3px;transition:width 2.2s cubic-bezier(.2,.7,.2,1)}
+.jy.in .jl i,.jy .jl.in i{width:100%}
+.ji{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:16px}
+.ji::before{content:"";position:absolute;top:-33px;left:18px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(232,163,61,.2);animation:jpulse 2.4s ease-in-out infinite}
+@keyframes jpulse{50%{box-shadow:0 0 0 12px rgba(232,163,61,0)}}
+.ji b{color:var(--gold);font-size:13px;letter-spacing:.5px}.ji h3{color:#fff;font-size:16px;margin:6px 0 4px}.ji p{color:#cdbba0;font-size:13.5px;line-height:1.5}
+@media(max-width:960px){.jy{grid-template-columns:1fr;padding-top:0;padding-left:30px}.jl{left:7px;right:auto;top:0;bottom:0;width:3px;height:auto}.jl i{width:100%;height:0;transition:height 2.2s}.jy .jl.in i{height:100%}.ji::before{top:20px;left:-30px}}
+.godna{background-position-x:var(--gx,0)}
+.course .img,.star .img,.post .cv,.ev .pic,.fee .im{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.course:hover .img,.star:hover .img,.post:hover .cv,.ev:hover .pic,.fee:hover .im{transform:scale(1.07)}
+.btn{transition:transform .2s ease,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(160,60,20,.25)}
+@media (prefers-reduced-motion:reduce){.ji::before{animation:none}.jl i{transition:none;width:100%}}
 /* ===== motion & 3D (fx) ===== */
 .art2{perspective:1100px;transform-style:preserve-3d}
 .art2 .fx3d{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out;animation:fxfloat 7s ease-in-out infinite}
@@ -277,6 +291,21 @@ label{font-size:12.5px}input,select,textarea{padding:10px 12px!important}
         <li><i>🎭</i><div><b>Performance stage</b><small>Regular cultural programmes and student showcases</small></div></li>
         <li><i>👧</i><div><b>For all ages</b><small>From young children to youth and adults</small></div></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section id="journey" style="padding:64px 0;background:var(--ink);color:var(--cream);overflow:hidden">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--gold)">हमर यात्रा · Our Journey</span>
+    <h2 class="title" style="color:#fff">From inauguration to Raipur's stage</h2>
+    <div class="jy">
+      <div class="jl"><i></i></div>
+      <div class="ji"><b>10 Mar 2024</b><h3>Inaugurated by the Chief Minister</h3><p>CM Vishnu Deo Sai opened Kala Kendra at Nalanda Parisar — training in 12 art forms, an open stage and a recording room.</p></div>
+      <div class="ji"><b>May 2024</b><h3>Collector's inspection</h3><p>The Collector reviewed classes in singing, instruments and tabla.</p></div>
+      <div class="ji"><b>May 2026</b><h3>Summer Camp 2026</h3><p>135+ children joined on the very first day — from singing to taekwondo.</p></div>
+      <div class="ji"><b>Aug 2026</b><h3>Tiranga Shakti Fest</h3><p>90+ artists showed their talent on the first day of auditions.</p></div>
+      <div class="ji"><b>Sep 2026</b><h3>Guru Vandan Utsav</h3><p>Grand finale with 30 performances, from young artists to teachers.</p></div>
     </div>
   </div>
 </section>
@@ -646,7 +675,7 @@ fitHero();addEventListener('resize',fitHero);addEventListener('load',fitHero);
 /* ---------- language ---------- */
 const HI={'About':'परिचय','Courses':'कोर्स','Fees':'शुल्क','Recording Studio':'रिकॉर्डिंग स्टूडियो','Events':'कार्यक्रम','Blog':'ब्लॉग','Admission':'प्रवेश','📱 App':'📱 ऐप','Apply Now':'अभी आवेदन करें','Summer Camp':'समर कैंप','Contact':'संपर्क',
  'An initiative of District Administration, Raipur':'जिला प्रशासन रायपुर की एक पहल','Explore Courses →':'कोर्स देखें →','Book the Studio':'स्टूडियो बुक करें','Art forms':'कला विधाएँ','Learners capacity':'विद्यार्थी क्षमता','Pro recording studio':'प्रोफेशनल रिकॉर्डिंग स्टूडियो',
- 'About Kala Kendra':'कला केंद्र के बारे में','A home for every artist in Raipur':'रायपुर के हर कलाकार का घर','Dedicated training rooms':'अलग-अलग प्रशिक्षण कक्ष','Performance stage':'प्रस्तुति मंच','For all ages':'हर उम्र के लिए',
+ "From inauguration to Raipur's stage":"लोकार्पण से रायपुर के मंच तक","Inaugurated by the Chief Minister":"मुख्यमंत्री द्वारा लोकार्पण","CM Vishnu Deo Sai opened Kala Kendra at Nalanda Parisar — training in 12 art forms, an open stage and a recording room.":"मुख्यमंत्री विष्णु देव साय ने नालंदा परिसर में कला केंद्र का लोकार्पण किया — 12 विधाओं में प्रशिक्षण, खुला मंच और रिकॉर्डिंग कक्ष।","Collector's inspection":"कलेक्टर का निरीक्षण","The Collector reviewed classes in singing, instruments and tabla.":"कलेक्टर ने गायन, वादन और तबला की कक्षाओं का निरीक्षण किया।","Summer Camp 2026":"समर कैंप 2026","135+ children joined on the very first day — from singing to taekwondo.":"पहले ही दिन 135 से अधिक बच्चे — गायन से ताइक्वांडो तक।","Tiranga Shakti Fest":"तिरंगा शक्ति फेस्ट","90+ artists showed their talent on the first day of auditions.":"ऑडिशन के पहले दिन 90+ कलाकारों ने हुनर दिखाया।","Guru Vandan Utsav":"गुरु वंदन उत्सव","Grand finale with 30 performances, from young artists to teachers.":"30 प्रस्तुतियों के साथ भव्य ग्रैंड फिनाले — नन्हे कलाकारों से शिक्षकों तक।",'About Kala Kendra':'कला केंद्र के बारे में','A home for every artist in Raipur':'रायपुर के हर कलाकार का घर','Dedicated training rooms':'अलग-अलग प्रशिक्षण कक्ष','Performance stage':'प्रस्तुति मंच','For all ages':'हर उम्र के लिए',
  '12 art forms. One campus.':'12 कला विधाएँ, एक परिसर।','All':'सभी','Music':'संगीत','Dance':'नृत्य','Fine Arts':'ललित कला','Simple, transparent fees':'सरल और पारदर्शी शुल्क','per month':'प्रति माह','Call for fees':'शुल्क हेतु कॉल करें',
  "Raipur's go-to studio for your sound":'आपकी आवाज़ के लिए रायपुर का स्टूडियो','Call to Book Slot':'स्लॉट बुक करने हेतु कॉल करें','Send Enquiry':'पूछताछ भेजें','15-day summer camps for kids':'बच्चों के लिए 15 दिवसीय समर कैंप',
  'Stages for every talent':'हर प्रतिभा के लिए मंच','Life at Kala Kendra':'कला केंद्र की झलकियाँ','News & stories from Kala Kendra':'कला केंद्र की खबरें और कहानियाँ','Kala Kendra in your pocket':'कला केंद्र आपकी जेब में','📱 Open the app':'📱 ऐप खोलें',
@@ -665,13 +694,15 @@ document.querySelectorAll('.lsw button').forEach(b=>b.classList.toggle('on',b.da
 const fx=document.getElementById('fx3d'),hero=document.querySelector('.hero');
 if(fx&&hero&&!RM&&HOVER){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fx.style.animation='none';fx.style.transform=`rotateY(${x*22}deg) rotateX(${-y*16}deg)`});hero.addEventListener('pointerleave',()=>{fx.style.transform='';fx.style.animation=''})}
 // 2. scroll reveal + count-up
-const SEL='.title,.lead,.course,.ev,.star,.post,.pcard,.fee,.feat>div,.stcount>div,.gallery>*,.folk-card,.stats>div';
+const SEL='.ji,.jl,.title,.lead,.course,.ev,.star,.post,.pcard,.fee,.feat>div,.stcount>div,.gallery>*,.folk-card,.stats>div';
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);count(e.target)}}),{threshold:.12});
 function arm(root){if(RM)return;root.querySelectorAll(SEL).forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const sib=[...el.parentNode.children].indexOf(el);el.style.setProperty('--d',Math.min(sib,7)*0.08+'s');el.classList.add('rv');io.observe(el)})}
 function count(el){el.querySelectorAll('b').forEach(b=>{const m=b.textContent.trim().match(/^(\d+)(\+?)$/);if(!m||b.dataset.ct)return;b.dataset.ct=1;const n=+m[1],t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+m[2];if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 arm(document);new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>n.nodeType===1&&arm(n.parentNode||n)))).observe(document.body,{childList:true,subtree:true});
+// godna parallax
+if(!RM){const gs=document.querySelectorAll('.godna');addEventListener('scroll',()=>gs.forEach(g=>g.style.setProperty('--gx',(-scrollY*0.4)+'px')),{passive:true})}
 // 3. 3D tilt cards
-if(HOVER&&!RM){const T='.course,.ev,.star,.post,.fee,.pcard';
+if(HOVER&&!RM){const T='.course,.ev,.star,.post,.fee,.pcard,.ji';
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest(T);document.querySelectorAll('.tilt').forEach(o=>{if(o!==c){o.style.transform='';o.classList.remove('tilt')}});if(!c)return;
 const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.classList.add('tilt');c.style.transition='transform .12s ease-out';
 c.style.transform=`perspective(900px) rotateY(${(x-.5)*12}deg) rotateX(${(.5-y)*10}deg) translateY(-6px) scale(1.02)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')})}
