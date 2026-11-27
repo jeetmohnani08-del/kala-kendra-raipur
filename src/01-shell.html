@@ -12,7 +12,7 @@
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:14.5px}
 .hi{font-family:'Tiro Devanagari Hindi',serif}
 #app{display:flex;min-height:100vh}
-aside{width:244px;background:var(--deep);color:var(--cream);padding:18px 12px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:40;transition:.25s;overflow-y:auto}
+aside{width:var(--sw,244px);background:var(--deep);color:var(--cream);padding:18px 12px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:40;transition:.25s;overflow-y:auto}
 .brand{display:flex;gap:10px;align-items:center;padding:0 8px 16px}
 .brand .m{width:38px;height:38px;border-radius:12px;background:var(--saffron);display:grid;place-items:center;font-family:'Yatra One';font-size:20px;color:#fff;flex:0 0 38px}
 .brand b{font-family:'Yatra One';font-weight:400;font-size:20px;display:block;line-height:1}
@@ -24,7 +24,7 @@ aside button.on{background:var(--paper);color:var(--deep);opacity:1;font-weight:
 aside button .n{margin-left:auto;background:var(--saffron);color:#fff;border-radius:999px;font-size:10.5px;padding:1px 7px}
 .me{margin-top:14px;padding:12px;border-radius:12px;background:rgba(255,255,255,.07);font-size:12.5px}
 .me b{display:block;font-size:13.5px}
-main{flex:1;margin-left:244px;padding:24px 28px 90px;min-width:0}
+main{flex:1;margin-left:var(--sw,244px);padding:24px 28px 90px;min-width:0}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;flex-wrap:wrap}
 .top h1{font-family:'Yatra One';font-weight:400;font-size:29px;color:var(--deep);line-height:1.1}
 .top p{color:var(--muted);font-size:13px}
@@ -147,6 +147,13 @@ dialog input[type=checkbox]{width:18px;height:18px}
 }
 @media(max-width:560px){.kanban,.fg{grid-template-columns:1fr}.top h1{font-size:23px}.kpi b{font-size:24px}}
 @media print{aside,.top,.tools,.tabs,.no-print,.toast{display:none!important}main{margin:0;padding:0}}
+
+#sgrip{position:fixed;top:0;bottom:0;left:calc(var(--sw,244px) - 4px);width:8px;cursor:col-resize;z-index:45;display:flex;align-items:center;justify-content:center}
+#sgrip::after{content:"";width:3px;height:44px;border-radius:3px;background:rgba(120,80,40,.35);transition:.2s}
+#sgrip:hover::after,body.sdrag #sgrip::after{background:var(--saffron);height:80px}
+body.sdrag{cursor:col-resize;user-select:none}body.sdrag aside,body.sdrag main{transition:none}
+aside.mini .grp,aside.mini #navqw,aside.mini .brand>*:not(.m),aside.mini button .n{display:none}aside.mini button{font-size:0;justify-content:center;padding:10px 0}aside.mini button>span:first-child{font-size:19px}aside.mini .brand{justify-content:center}
+@media(max-width:900px){#sgrip{display:none}}
 </style>
 </head>
 <body>
