@@ -35,7 +35,7 @@ function load(){
   try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
   if(!db)db=seed();
   COLLS.forEach(c=>db[c]=db[c]||[]);db.attendance=db.attendance||{};db.tkpi=db.tkpi||{};db.roles=db.roles||defaultRoles();
-  fixBlogDates();ensureTech();importWebsite();if(typeof ensureOps==='function')ensureOps();if(typeof ensureExtras==='function')ensureExtras();if(typeof ensureRelease==='function')ensureRelease();if(typeof ensureMedia==='function')ensureMedia();if(typeof ensurePnl==='function')ensurePnl();save();
+  fixBlogDates();ensureTech();importWebsite();if(typeof ensureOps==='function')ensureOps();if(typeof ensureExtras==='function')ensureExtras();if(typeof ensureRelease==='function')ensureRelease();if(typeof ensureMedia==='function')ensureMedia();if(typeof ensurePnl==='function')ensurePnl();if(typeof ensureGrowth==='function')ensureGrowth();save();
 }
 const BLOG_FIX={'Why every child should learn one art form':'2026-06-15','Inside the Kala Kendra recording studio':'2026-07-20'};
 function fixBlogDates(){(db.blogs||[]).forEach(b=>{if(BLOG_FIX[b.title])b.date=BLOG_FIX[b.title]})}
@@ -44,8 +44,9 @@ function save(){try{localStorage.setItem(K,JSON.stringify(db))}catch(e){toast('�
   // share public data with the website (same domain)
   try{localStorage.setItem('kk_public',JSON.stringify({
     blogs:db.blogs.filter(b=>b.status==='Published').sort(byDateDesc).map(b=>({title:b.title,cat:b.cat,date:b.date,cover:b.cover,art:b.art||'',body:b.body,source:b.source||'',source2:b.source2||''})),
-    fees:db.courses.map(c=>({name:c.name,cat:c.cat,photo:c.photo||'',admission:c.admission,monthly:c.monthly,quarterly:c.quarterly,annual:c.annual})),
+    fees:db.courses.map(c=>({name:c.name,cat:c.cat,photo:c.photo||'',admission:c.admission,monthly:c.monthly,quarterly:c.quarterly,half:c.half,annual:c.annual,sibling:c.sibling||0})),
     achievers:db.achievers.filter(a=>a.show!=='No').map(a=>({name:a.name,seg:a.seg,title:a.title,org:a.org,place:a.place,year:a.year,course:a.course,photo:a.photo||''})),
+    org:{phone:S().phone,name:S().org},pkg:S().pkg,group:S().group,kala:typeof kalaSabke==='function'&&db.scholar?kalaSabke():null,special:(db.specialClasses||[]).map(x=>({title:x.title,for:x.for,days:x.days,time:x.time,start:x.start,fee:x.fee,note:x.note})),
     certs:(db.certs||[]).map(c=>({code:c.code,name:c.name,type:c.type,detail:c.detail,date:c.date})),
     today:{checkins:(db.stuChecks||[]).filter(c=>c.date===today()).length,learners:db.students.filter(s=>s.status==='Active').length,batches:db.batches.length,staff:(db.punches||[]).filter(p=>p.date===today()&&p.in).length,date:today()},
     events:db.events.filter(e=>e.date>=today()&&e.public!=='No').sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6)}))}catch(e){}}
@@ -117,7 +118,7 @@ function crudEdit(coll,id){const D=DEFS[coll],r=byId(coll,id);form((E()?'Edit ':
  every message is POSTed as JSON and sent automatically.            */
 const waLink=(p,m)=>`https://wa.me/91${String(p||'').replace(/\D/g,'').slice(-10)}?text=${encodeURIComponent(m)}`;
 async function dispatch(channel,to,msg,meta={}){
-  if(S().webhook){try{await fetch(S().webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel,to,message:msg,subject:meta.subject||'',email:meta.email||'',name:meta.name||'',type:meta.type||'',org:S().org})});return true}catch(e){toast('Webhook failed — opening manually');}}
+  if(S().webhook){try{await fetch(S().webhook,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel,to,message:msg,subject:meta.subject||'',email:meta.email||'',name:meta.name||'',type:meta.type||'',category:meta.category||'',media:meta.media||'',mediaType:meta.mediaType||'',org:S().org})});return true}catch(e){toast('Webhook failed — opening manually');}}
   if(channel==='sms'){window.open(`sms:${String(to||'').replace(/[^\d+]/g,'')}?&body=${encodeURIComponent(msg)}`,'_blank');return false}
   if(channel==='email')window.open(`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(meta.subject||S().org)}&body=${encodeURIComponent(msg)}`);
   else window.open(waLink(to,msg),'_blank');

@@ -226,6 +226,14 @@ label{font-size:12.5px}input,select,textarea{padding:10px 12px!important}
 #lbx{position:fixed;inset:0;background:rgba(20,10,6,.92);z-index:200;display:none;place-items:center}#lbx.on{display:grid}#lbx figure{max-width:86vw;text-align:center}#lbx img{max-width:86vw;max-height:78vh;border-radius:16px;animation:lbin .35s}#lbx figcaption{color:#f3e2c4;margin-top:12px}
 @keyframes lbin{from{opacity:0;transform:scale(.94)}}.lbb{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
 .suno{position:absolute;right:14px;bottom:14px;border:0;border-radius:999px;padding:7px 13px;background:var(--ink);color:#fff;font:700 12px 'DM Sans';cursor:pointer;z-index:4;display:flex;gap:6px;align-items:center}.suno.on{background:var(--saffron)}.suno.on::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:jpulse 1s infinite}
+
+.pk{display:grid;gap:4px;margin-top:8px}.pk span{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;background:var(--cream);border-radius:10px;padding:6px 9px}.pk b{font:700 12.5px 'DM Sans',sans-serif!important;color:var(--ink)!important;display:inline!important;margin:0!important}.pk span>span,.pk span{align-items:center}.pk i{font-style:normal;color:var(--teal);font-weight:700;font-size:11px;margin-left:auto;padding-left:6px}
+.grpban{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,#1f5d4a,#2f6b4f);color:#fff;border-radius:20px;padding:16px 20px;margin:18px 0 6px}.grpban b{display:block;font-size:17px}.grpban span{font-size:13.5px;opacity:.9}.pkc{display:flex;gap:8px;flex-wrap:wrap}.pkc span{background:rgba(255,255,255,.14);border-radius:999px;padding:7px 12px;font-size:13px}
+.ks{background:linear-gradient(135deg,#fff7ea,#fde3d3)}.ksg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}.ksg div{background:#fff;border-radius:20px;padding:18px;border:1px solid var(--line)}.ksg b{display:block;font:800 34px 'DM Sans';color:var(--deep)}.ksg span{font-size:13px;color:var(--muted)}
+.kst{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:22px}.kst article{background:#fff;border-radius:20px;padding:18px;border:1px solid var(--line);position:relative}.kst article small{color:var(--muted);letter-spacing:.08em;font-size:11px;font-weight:700}.kst article h4{margin:6px 0}.kst article p{font-size:14px;line-height:1.6}
+.age{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}.age div{border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line)}.age .im{height:140px;background:center/cover}.age h4{margin:12px 14px 2px}.age p{margin:0 14px 14px;font-size:13.5px;color:var(--muted)}
+.spc{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:20px}.spc div{background:var(--ink);color:var(--cream);border-radius:18px;padding:16px}.spc b{color:#fff;display:block;margin:4px 0}.spc em{font-style:normal;background:var(--gold);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+@media(max-width:960px){.ksg,.age{grid-template-columns:1fr 1fr}}
 /* 2-row grids with View all */
 .fees,.blogs{grid-template-columns:repeat(4,1fr)}
 @media(max-width:960px){.fees,.blogs{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fees,.blogs{grid-template-columns:1fr}}
@@ -395,6 +403,7 @@ label{font-size:12.5px}input,select,textarea{padding:10px 12px!important}
     <span class="eyebrow">Fee Structure · शुल्क</span>
     <h2 class="title">Simple, transparent fees</h2>
     <p class="lead">Monthly, quarterly and annual plans. Advance plans and siblings get a discount.</p>
+    <div class="grpban" id="grpban"></div>
     <div class="fees" id="feegrid"></div>
     <p class="lead" style="font-size:13.5px;margin-top:14px" id="feenote"></p>
   </div>
@@ -475,6 +484,28 @@ label{font-size:12.5px}input,select,textarea{padding:10px 12px!important}
   </div>
 </section>
 
+<section id="kalasabke" class="ks" style="padding:70px 0">
+  <div class="wrap">
+    <span class="eyebrow">कला सबके लिए · Art for everyone</span>
+    <h2 class="title">No child stays away from art because of money</h2>
+    <p class="lead" id="ksLead">Free classes, fee concessions and sponsored seats — so every talented child in Raipur can learn.</p>
+    <div class="ksg"><div><b id="ks1">—</b><span>learners on free classes</span></div><div><b id="ks2">—</b><span>learners with fee concession</span></div><div><b id="ks3">—</b><span>sponsored seats</span></div><div><b id="ks4">—</b><span>support given every month</span></div></div>
+    <div class="kst" id="ksStories"></div>
+    <p id="ksSpon" style="margin-top:16px;font-size:14px"></p>
+  </div>
+</section>
+
+<section id="allages" style="padding:70px 0">
+  <div class="wrap">
+    <span class="eyebrow">कला की कोई उम्र नहीं · Art has no age</span>
+    <h2 class="title">From 5 to 85 — everyone is welcome on our stage</h2>
+    <p class="lead">Kala Kendra is not only for children. We invite seniors, homemakers, working adults and special learners to sing, dance and paint with us.</p>
+    <div class="age" id="ageCards"></div>
+    <h3 style="margin-top:30px;font-family:'Yatra One';color:var(--deep)">Special & invited classes</h3>
+    <div class="spc" id="spcList"></div>
+  </div>
+</section>
+
 <section id="albums" style="padding:70px 0;background:var(--cream)">
   <div class="wrap">
     <span class="eyebrow">Event albums · झलकियाँ</span>
@@ -512,6 +543,8 @@ label{font-size:12.5px}input,select,textarea{padding:10px 12px!important}
         <div><label>School / college<input name="school"></label></div>
         <div><label>Address<textarea name="address" rows="2"></textarea></label></div>
         <div class="row"><div><label>Course<select name="course" id="admCourse"></select></label></div><div><label>Fee plan<select name="plan"><option>Monthly</option><option>Quarterly</option><option>Half-yearly</option><option>Annual</option></select></label></div></div>
+        <div class="row"><div><label>Joining with friends / siblings?<select name="groupJoin" onchange="document.getElementById('grpNames').style.display=this.value==='No'?'none':'block';grpHint()"><option>No</option><option>Yes — 2 of us</option><option>Yes — 3 of us</option><option>Yes — 4 or more</option></select></label></div><div><label>Package<select name="pkg" onchange="grpHint()"><option>Monthly</option><option>3 months</option><option>6 months</option><option>12 months</option></select></label></div></div>
+        <div id="grpNames" style="display:none"><label>Names of others joining with you<input name="groupNames" placeholder="e.g. Riya Sahu, Aman Verma"></label></div><p id="grpHint" style="font-size:13px;color:var(--teal);font-weight:600;margin:0 0 10px"></p>
         <div class="row"><div><label>Preferred timing<select name="timing"><option>Morning</option><option>Evening</option><option>Weekend</option></select></label></div><div><label>Uniform size<select name="uniformSize"><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option></select></label></div></div>
         <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" required style="width:auto;margin-top:4px"> I agree to the rules of Kala Kendra Raipur and confirm the details are correct.</label>
         <button class="btn btn-p" type="submit">Submit Admission Form →</button>
@@ -679,7 +712,9 @@ const KK_NEWS=[
 let PUB={};try{PUB=JSON.parse(localStorage.getItem('kk_public')||'{}')}catch(e){}
 const inr=n=>'₹'+Math.round(Number(n||0)).toLocaleString('en-IN');const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fees=PUB.fees&&PUB.fees.length?PUB.fees:null;
-document.getElementById('feegrid').innerHTML=fees?fees.map(f=>`<div class="fee"><div class="im" style="background-image:url('${f.photo||artURI(f.name)}')"></div><h4>${esc(f.name)}</h4><small>${esc(f.cat)}</small><b>${inr(f.monthly)}</b><small>per month</small><small style="margin-top:8px">Quarterly ${inr(f.quarterly)} · Annual ${inr(f.annual)}<br>Admission ${inr(f.admission)} (one-time)</small></div>`).join(''):courses.map(c=>`<div class="fee"><div class="im" style="background-image:url('${artURI(c.n)}')"></div><h4>${c.n}</h4><small class="hi">${c.h}</small><b style="font-size:20px">Call for fees</b><small>Monthly · Quarterly · Annual plans</small></div>`).join('');
+const PKG=PUB.pkg||{3:5,6:10,12:15},GRP=PUB.group||{min:3,pct:10,note:'Join together with friends, siblings or classmates'};
+document.getElementById('grpban').innerHTML=`<div><b>👫 Group joining offer — ${GRP.pct}% off</b><span>${esc(GRP.note)} — ${GRP.min} or more learners joining together get ${GRP.pct}% off the first package. Mention your group in the admission form.</span></div><div class="pkc">${[3,6,12].map(m=>`<span>${m} months <b>${PKG[m]||0}% off</b></span>`).join('')}</div>`;
+document.getElementById('feegrid').innerHTML=fees?fees.map(f=>`<div class="fee"><div class="im" style="background-image:url('${f.photo||artURI(f.name)}')"></div><h4>${esc(f.name)}</h4><small>${esc(f.cat)}</small><b>${inr(f.monthly)}</b><small>per month</small><div class="pk">${[[3,f.quarterly],[6,f.half],[12,f.annual]].map(([m,v])=>{const d=PKG[m]||0;const val=v||Math.round(f.monthly*m*(1-d/100));return`<span><b>${m} months</b> ${inr(val)}${d?`<i>save ${d}%</i>`:''}</span>`}).join('')}</div><small style="margin-top:6px">Admission ${inr(f.admission)} (one-time)${f.sibling?' · sibling '+f.sibling+'% off':''}</small></div>`).join(''):courses.map(c=>`<div class="fee"><div class="im" style="background-image:url('${artURI(c.n)}')"></div><h4>${c.n}</h4><small class="hi">${c.h}</small><b style="font-size:20px">Call for fees</b><small>Monthly · Quarterly · Annual plans</small></div>`).join('');
 document.getElementById('feenote').textContent=fees?'Fees are due by the 10th of each month. Exam and uniform fees are extra. Fees once paid are non-refundable.':'Call 0771-4023443 or visit the office for the current fee structure.';
 const blogs=(PUB.blogs&&PUB.blogs.length?PUB.blogs:[...KK_NEWS,{title:'Why every child should learn one art form',cat:'Blog',date:'2026-06-15',cover:'🎨',body:'Learning music, dance or painting builds focus, confidence and discipline. At Kala Kendra Raipur, children train with experienced gurus in 12 art forms.\n\nRegular practice improves memory and patience, and performing on stage builds confidence that stays for life.'},{title:'Inside the Kala Kendra recording studio',cat:'Article',date:'2026-07-20',cover:'🎙️',body:'Our recording studio at Nalanda Parisar is open for singers, musicians, podcasters and content creators. Book a slot and record in a professionally treated room.'},{title:'Summer camp: 15 days of creativity',cat:'News',date:'',cover:'☀️',body:'Every summer Kala Kendra runs three 15-day camp batches with yoga, zumba and training in music, dance, clay art, painting and more. Registrations open in April.'}]).map((b,i)=>({...b,_i:i})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||a._i-b._i);
 let blogAll=true;function drawBlogs(){document.getElementById('bloggrid').innerHTML=blogs.slice(0,blogAll?99:6).map((b,i)=>`<div class="post" onclick="openBlog(${i})"><div class="cv" style="${b.art?`background:center/cover url('${artURI(b.art)}');font-size:0`:''}">${esc(b.cover||'📝')}</div><div class="t"><small>${esc(b.cat)} ${b.date?'· '+esc(b.date):''}</small><h3>${esc(b.title)}</h3><p style="color:var(--muted);font-size:14px;margin-top:6px">${esc((b.body||'').slice(0,110))}…</p></div></div>`).join('')+(blogs.length>6&&!blogAll?`<div style="grid-column:1/-1;text-align:center"><button class="btn btn-o" onclick="blogAll=true;drawBlogs()">View all ${blogs.length} articles</button></div>`:'')}
@@ -777,6 +812,19 @@ let AC,sunoBtn;function suno(btn,name){AC=AC||new (window.AudioContext||window.w
   else{[0,2,4,7].forEach((k,i)=>tone(SA[k%8],t0+i*.3,.6,'sine',.3));len=1.6}
   setTimeout(()=>btn.classList.remove('on'),len*1000+300)}
 window.suno=suno;
+
+// ---- Kala sabke liye + all ages ----
+(()=>{const K=PUB.kala||{free:12,conc:18,spon:6,month:31000,since:'2024-03-10',sponsors:['Local business (sample)','CSR partner (sample)'],stories:[{name:'Aarav',course:'Tabla',type:'Free class',since:'2024-03-10',story:'Started tabla on a free seat; performed at Tiranga Shakti Fest 2026.'}]};const set=(i,v)=>{const e=document.getElementById(i);if(e)e.textContent=v};
+  set('ks1',K.free);set('ks2',K.conc);set('ks3',K.spon);set('ks4','₹'+Number(K.month).toLocaleString('en-IN'));
+  if(K.since)document.getElementById('ksLead').textContent=`Since ${new Date(K.since).toLocaleDateString('en-IN',{month:'long',year:'numeric'})}, Kala Kendra has given free classes, fee concessions and sponsored seats — so every talented child in Raipur can learn.`;
+  document.getElementById('ksStories').innerHTML=(K.stories||[]).map(x=>`<article><small>📰 ${esc(x.type.toUpperCase())} · SINCE ${new Date(x.since).toLocaleDateString('en-IN',{month:'short',year:'numeric'}).toUpperCase()}</small><h4>${esc(x.name)} · ${esc(x.course)}</h4><p>${esc(x.story)}</p></article>`).join('')+`<article style="background:var(--deep);color:#fff;border:0"><small style="color:#f2c14e">🤝 BECOME A SPONSOR</small><h4 style="color:#fff">Sponsor a child's seat</h4><p>One seat for a year costs about ₹10,000–12,000. Call ${esc((PUB.org&&PUB.org.phone)||'the office')} or fill the enquiry form.</p></article>`;
+  document.getElementById('ksSpon').innerHTML=(K.sponsors||[]).length?'<b>Thank you to our sponsors:</b> '+K.sponsors.map(esc).join(' · '):'';
+  const AG=[['Little stars · 5–12','Summer Camp','Singing, tabla, drawing, folk dance — play-way learning.'],['Youth · 13–25','Guitar','Stage, exams, recording studio and competitions.'],['Adults · 26–59','Harmonium','Evening & weekend batches for working people and homemakers.'],['Seniors · 60+','Pandwani','Bhajan, sugam sangeet and folk forms — invited classes, many free.']];
+  document.getElementById('ageCards').innerHTML=AG.map(([t,a,d])=>`<div><div class="im" style="background-image:url('${artURI(a)}')"></div><h4>${t}</h4><p>${d}</p></div>`).join('');
+  const SP=PUB.special||[{title:'Bhajan & sugam sangeet for senior citizens',for:'Senior citizens (60+)',days:'Tue & Thu',time:'10:00–11:00 am',fee:'Free',note:'Invited class · no audition'},{title:'Folk dance fitness for homemakers',for:'Homemakers',days:'Mon, Wed, Fri',time:'11:30 am–12:30 pm',fee:'₹500 / month',note:'Suwa & Karma steps'}];
+  document.getElementById('spcList').innerHTML=SP.map(x=>`<div><em>${esc(x.for)}</em><b>${esc(x.title)}</b><small>${esc(x.days)} · ${esc(x.time)}${x.start?' · from '+x.start.slice(8)+'/'+x.start.slice(5,7):''}</small><p style="font-size:13px;margin-top:6px;opacity:.85">${esc(x.fee)}${x.note?' · '+esc(x.note):''}</p></div>`).join('')})();
+window.grpHint=function(){const f=document.querySelector('[name=groupJoin]'),pk=document.querySelector('[name=pkg]');const G=PUB.group||{min:3,pct:10},P=PUB.pkg||{3:5,6:10,12:15};const n=f.value==='No'?1:f.value.includes('2')?2:f.value.includes('3')?3:4;const m=Number((pk.value.match(/\d+/)||[0])[0]);
+  const msgs=[];if(n>=G.min)msgs.push(`👫 Group of ${n}: ${G.pct}% group discount`);else if(n>1)msgs.push(`Bring ${G.min-n} more for the ${G.pct}% group discount`);if(P[m])msgs.push(`📦 ${m}-month package: ${P[m]}% off`);document.getElementById('grpHint').textContent=msgs.join(' · ')};
 // 2-row grids with View all
 const VA={};function clamp(id){const g=document.getElementById(id);if(!g)return;const cols=getComputedStyle(g).gridTemplateColumns.split(' ').length;const per=Math.max(cols*2,4);const kids=[...g.children].filter(k=>!k.classList.contains('vall'));
   kids.forEach((k,i)=>k.style.display=!VA[id]&&i>=per?'none':'');let v=g.nextElementSibling&&g.nextElementSibling.classList.contains('vall')?g.nextElementSibling:null;
