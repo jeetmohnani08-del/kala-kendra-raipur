@@ -261,7 +261,7 @@ label{font-size:12.5px}input,select,textarea{padding:10px 12px!important}
 .tilt{transform-style:preserve-3d;will-change:transform}
 .tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.45),transparent 45%);opacity:0;transition:opacity .25s;z-index:3}
 .tilt:hover::after{opacity:1}
-.star,.fee,.pcard{position:relative}
+.star,.fee,.pcard,.fk,.gallery>div,.camp>div,.cband,.ksg>div,.age>div,.spc>div,.grpban{position:relative}.fk,.gallery>div,.age>div{overflow:hidden}.fk .img,.age .im{transition:transform .6s cubic-bezier(.2,.7,.2,1)}.fk:hover .img,.age>div:hover .im{transform:scale(1.07)}.gallery>div{transition:background-size .6s,filter .4s}.gallery>div:hover{filter:saturate(1.15) brightness(1.05)}
 @media (hover:none){.tilt::after{display:none}}
 @media (prefers-reduced-motion:reduce){.art2 .fx3d{animation:none}.rv{opacity:1!important;transform:none!important}}
 </style>
@@ -437,7 +437,7 @@ label{font-size:12.5px}input,select,textarea{padding:10px 12px!important}
 <section id="camp" style="padding-top:20px">
   <div class="wrap">
     <span class="eyebrow">Summer Camp · समर कैंप</span>
-    <h2 class="title">15-day summer camps for kids</h2><div style="height:200px;border-radius:24px;background:center/cover;margin:14px 0 18px;background-image:var(--sc)"></div>
+    <h2 class="title">15-day summer camps for kids</h2><div class="cband" style="height:200px;border-radius:24px;background:center/cover;margin:14px 0 18px;background-image:var(--sc)"></div>
     <p class="lead">Every summer, three batches of 15 days each. Mornings start with 30 minutes of yoga & zumba, followed by training in the art your child loves — singing, instruments, guitar, keyboard, dance, clay art, painting, maati kala and taekwondo.</p>
     <div class="camp">
       <div><b>Batch 1</b><p>1 May – 15 May</p></div>
@@ -772,7 +772,7 @@ document.querySelectorAll('.lsw button').forEach(b=>b.classList.toggle('on',b.da
 const fx=document.getElementById('fx3d'),hero=document.querySelector('.hero');
 if(fx&&hero&&!RM&&HOVER){hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fx.style.animation='none';fx.style.transform=`rotateY(${x*22}deg) rotateX(${-y*16}deg)`});hero.addEventListener('pointerleave',()=>{fx.style.transform='';fx.style.animation=''})}
 // 2. scroll reveal + count-up
-const SEL='.ji,.jl,.title,.lead,.course,.ev,.star,.post,.pcard,.fee,.feat>div,.stcount>div,.gallery>*,.folk-card,.stats>div';
+const SEL='.fk,.gallery>div,.camp>div,.cband,.ksg>div,.kst article,.age>div,.spc>div,.grpban,.ji,.jl,.title,.lead,.course,.ev,.star,.post,.pcard,.fee,.feat>div,.stcount>div,.gallery>*,.folk-card,.stats>div';
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);count(e.target)}}),{threshold:.12});
 function arm(root){if(RM)return;root.querySelectorAll(SEL).forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const sib=[...el.parentNode.children].indexOf(el);el.style.setProperty('--d',Math.min(sib,7)*0.08+'s');el.classList.add('rv');io.observe(el)})}
 function count(el){el.querySelectorAll('b').forEach(b=>{const m=b.textContent.trim().match(/^(\d+)(\+?)$/);if(!m||b.dataset.ct)return;b.dataset.ct=1;const n=+m[1],t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(n*(1-Math.pow(1-k,3)))+m[2];if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
@@ -834,7 +834,7 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>['grid'
 // Odissi mouse tilt
 const od=document.getElementById('odimg');if(od&&!RM&&HOVER){od.addEventListener('pointermove',e=>{const r=od.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;od.style.animation='none';od.style.transform=`rotateY(${x*20}deg) rotateX(${-y*14}deg) translateZ(30px)`});od.addEventListener('pointerleave',()=>{od.style.transform='';od.style.animation=''})}
 // 3. 3D tilt cards
-if(HOVER&&!RM){const T='.course,.ev,.star,.post,.fee,.pcard,.ji';
+if(HOVER&&!RM){const T='.course,.ev,.star,.post,.fee,.pcard,.ji,.fk,.gallery>div,.camp>div,.cband,.galg .gi,.ksg>div,.kst article,.age>div,.spc>div,.grpban';
 document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest(T);document.querySelectorAll('.tilt').forEach(o=>{if(o!==c){o.style.transform='';o.classList.remove('tilt')}});if(!c)return;
 const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.classList.add('tilt');c.style.transition='transform .12s ease-out';
 c.style.transform=`perspective(900px) rotateY(${(x-.5)*12}deg) rotateX(${(.5-y)*10}deg) translateY(-6px) scale(1.02)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')})}
